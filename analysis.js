@@ -25,7 +25,7 @@ export const SAMPLE_RESULT = {
   disease: "Late blight",
   confidence_band: "medium",
   confidence_reason:
-    "Sample result: a water-soaked lesion with a dark centre on a tomato leaf looks most like late blight.",
+    "A water-soaked lesion with a dark centre on a tomato leaf looks most like late blight, but early blight can look similar.",
   visual_evidence: ["water-soaked lesion", "dark necrotic centre"],
   in_reference_table: true,
   reference: {
@@ -38,11 +38,20 @@ export const SAMPLE_RESULT = {
     source: "Penn State Extension, Tomato/Potato Late Blight in the Home Garden"
   },
   actions: [
-    { title: "Remove and destroy infected plants", detail: "Sample action text." },
-    { title: "Keep the canopy dry", detail: "Sample action text." },
-    { title: "Ask about a protectant spray early", detail: "Sample action text." }
+    {
+      title: "Remove and destroy infected plants",
+      detail: "Pull out badly infected leaves or whole plants, bag them, and burn or bury them far from the field. Do not compost them."
+    },
+    {
+      title: "Keep the canopy dry",
+      detail: "Water at the base in the morning instead of overhead, and give plants more space so leaves dry quickly."
+    },
+    {
+      title: "Ask about a protectant spray early",
+      detail: "If the weather stays cool and wet, ask your extension officer whether a protectant fungicide is justified before symptoms spread."
+    }
   ],
-  notices: [DEMO_LABEL],
+  notices: [],
   stored: false
 };
 

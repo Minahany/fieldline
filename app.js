@@ -315,7 +315,7 @@ async function runAnalysis(photo, district, crop) {
     alert("Could not analyse that photo. Try again, or use a smaller JPEG.");
   } finally {
     btn.disabled = false;
-    btn.textContent = "Analyse the photo";
+    btn.textContent = "Analyse";
   }
 }
 
