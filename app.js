@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220v";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220v";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220w";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220w";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -75,7 +75,7 @@ async function checkPhotoQuality(file) {
   const reasons = [];
   let bitmap;
   try { bitmap = await createImageBitmap(file); }
-  catch (e) { return { reasons: [getLang() === "ar" ? "الملف ده مش صورة نقدر نقراها. جرّب صورة JPEG." : "This file could not be read as an image. Try a JPEG photo."] }; }
+  catch (e) { return { reasons: [getLang() === "ar" ? "هذا الملف ليس صورة يمكن قراءتها. جرّب صورة JPEG." : "This file could not be read as an image. Try a JPEG photo."] }; }
   if (Math.max(bitmap.width, bitmap.height) < 700) {
     reasons.push((getLang() === "ar" ? "الصورة صغيرة (" : "The photo is small (") + bitmap.width + "×" + bitmap.height + (getLang() === "ar" ? "). اقرب شوية أو استخدم دقة أعلى." : "). Move closer, or use a higher resolution."));
   }
@@ -107,7 +107,7 @@ async function checkPhotoQuality(file) {
     }
   }
   const sharpness = n ? lap / n : 0;
-  if (sharpness < 6) reasons.push(getLang() === "ar" ? "الصورة مش واضحة. ثبّت الموبايل ودوس على الورقة قبل التصوير." : "The photo looks soft or out of focus. Hold the phone steady and tap the screen on the leaf before shooting.");
+  if (sharpness < 6) reasons.push(getLang() === "ar" ? "الصورة غير واضحة. ثبّت الهاتف واضغط على الورقة قبل التصوير." : "The photo looks soft or out of focus. Hold the phone steady and tap the screen on the leaf before shooting.");
   return { reasons };
 }
 
@@ -298,7 +298,7 @@ async function renderEvidence() {
     const arabic = lang() === "ar";
     verdict.className = "verdict " + (d.percent >= 70 ? "pass" : "miss");
     verdict.textContent = arabic
-      ? "من " + data.photos + " صورة: سمّى المرض صح في " + d.correct + " من " + d.n + " ورقة مريضة (" + d.percent + "٪)، ورجّع «مش متأكد» في " + h.correct + " من " + h.n + " ورقة سليمة (" + h.percent + "٪). الحد اللي حدناه قبل التشغيل كان ٧٠٪ للأوراق المريضة، فالادعاء ده اتشال من الموقع والناس بتشوف الرقم زي ما هو."
+      ? "من " + data.photos + " صورة: سمّى المرض صح في " + d.correct + " من " + d.n + " ورقة مريضة (" + d.percent + "٪)، وأعاد «غير متأكد» في " + h.correct + " من " + h.n + " ورقة سليمة (" + h.percent + "٪). الحد الذي حددناه قبل التشغيل كان ٧٠٪ للأوراق المريضة، فقد أُلغي هذا الادعاء من الموقع ويرى الناس الرقم كما هو."
       : "Across " + data.photos + " photos: the disease was named correctly on " + d.correct + " of " + d.n + " diseased leaves (" + d.percent + "%), and \"not sure\" came back on " + h.correct + " of " + h.n + " healthy leaves (" + h.percent + "%). The bar set before the run was 70% on diseased leaves, so the claim was dropped from this site and the number is published instead.";
     tbody.innerHTML = "";
     for (const row of data.by_class) {
@@ -319,15 +319,15 @@ async function renderEvidence() {
     const confusions = {};
     for (const row of data.rows || []) {
       if (row.verdict === "correct" || row.verdict === "error") continue;
-      const said = row.status === "not_sure" ? (arabic ? "مش متأكد" : "not sure") : classLabel(row.disease || "—", arabic);
+      const said = row.status === "not_sure" ? (arabic ? "غير متأكد" : "not sure") : classLabel(row.disease || "—", arabic);
       const key = classLabel(row.expected, arabic) + " → " + said;
       confusions[key] = (confusions[key] || 0) + 1;
     }
     const top = Object.entries(confusions).sort((a, b) => b[1] - a[1]).slice(0, 5);
     confusionPanel.innerHTML = "";
-    confusionPanel.appendChild(el("h3", null, arabic ? "أكتر الخلط: المتوقع ← اللي قاله" : "The most common confusions: expected → what it said"));
+    confusionPanel.appendChild(el("h3", null, arabic ? "أكثر الخلط: المتوقع ← ما قاله" : "The most common confusions: expected → what it said"));
     if (!top.length) {
-      confusionPanel.appendChild(el("p", "note", arabic ? "مفيش أخطاء في المجموعة دي." : "No misses in this set."));
+      confusionPanel.appendChild(el("p", "note", arabic ? "لا أخطاء في هذه المجموعة." : "No misses in this set."));
     } else {
       for (const [key, count] of top) {
         const p = el("p", "band-row");
@@ -360,17 +360,17 @@ async function shareSummary() {
   const sourceLine = last.reference ? last.reference.source : (arabic ? "مصادر إرشادية عامة" : "public extension sources");
   const steps = (last.actions || []).map((a, i) => (i + 1) + ". " + a.title + " — " + a.detail);
   const lines = arabic ? [
-    "فيلدلاين — ملخص فحص ورقة" + (last.demo ? " (نتيجة تجريبية، مش تحليل حقيقي)" : ""),
-    "المحصول: " + (last.crop ? cropList([last.crop], "ar") : "مش محدد"),
-    "الاحتمال الأكبر: " + (diseaseRaw ? diseaseName(diseaseRaw, "ar") : "مش متأكد من الصورة"),
+    "فيلدلاين — ملخص فحص ورقة" + (last.demo ? " (نتيجة تجريبية، وليست تحليلًا حقيقيًا)" : ""),
+    "المحصول: " + (last.crop ? cropList([last.crop], "ar") : "غير محدد"),
+    "الاحتمال الأكبر: " + (diseaseRaw ? diseaseName(diseaseRaw, "ar") : "غير متأكد من الصورة"),
     "درجة التقدير: " + riskName(last.confidence_band || "low", "ar"),
-    "المركز: " + (last.district ? districtName(last.district, "ar") : "مش محدد"),
+    "المركز: " + (last.district ? districtName(last.district, "ar") : "غير محدد"),
     "التاريخ: " + TODAY,
     "",
     "خطوات مقترحة:",
     ...steps,
     "",
-    "معلومات عامة من " + sourceLine + "، مش مقروءة من الصورة.",
+    "معلومات عامة من " + sourceLine + "، غير مقروءة من الصورة.",
     "أي علاج كيميائي لازم يتأكد مع مرشد الإرشاد الزراعي في منطقتك."
   ] : [
     "Fieldline — leaf check summary" + (last.demo ? " (DEMO OUTPUT, not a live analysis)" : ""),
@@ -396,7 +396,7 @@ async function shareSummary() {
         if (navigator.canShare && navigator.canShare({ files: [file] })) payload.files = [file];
       }
       await navigator.share(payload);
-      note.textContent = getLang() === "ar" ? "اتشارك من جهازك. مافيش حاجة سابت الجهاز غير لما دوست مشاركة." : "Shared from your device. Nothing left the device until you tapped share.";
+      note.textContent = getLang() === "ar" ? "تمت المشاركة من جهازك. لم يغادر شيء الجهاز حتى ضغطت مشاركة." : "Shared from your device. Nothing left the device until you tapped share.";
       return;
     }
   } catch (e) { /* cancelled or failed: fall through to saving the text */ }
@@ -405,7 +405,7 @@ async function shareSummary() {
   link.href = URL.createObjectURL(blob);
   link.download = "fieldline-summary.txt";
   link.click();
-  note.textContent = getLang() === "ar" ? "اتحفظ fieldline-summary.txt على جهازك. الصورة بتفضل معاك." : "Saved fieldline-summary.txt on your device. The photo stays with you.";
+  note.textContent = getLang() === "ar" ? "حُفظ fieldline-summary.txt على جهازك. وتبقى الصورة معك." : "Saved fieldline-summary.txt on your device. The photo stays with you.";
 }
 
 function showSample() {
@@ -426,7 +426,7 @@ async function runAnalysis(photo, district, crop) {
   window.__lastAttempt = { photo, district, crop };
   btn.disabled = true;
   const label = btn.textContent;
-  btn.textContent = getLang() === "ar" ? "بيحلّل…" : "Analysing…";
+  btn.textContent = getLang() === "ar" ? "جارٍ التحليل…" : "Analysing…";
   try {
     const result = await analyseLeaf(photo || new Blob([], { type: "image/jpeg" }));
     result.crop = result.crop || crop;
@@ -479,9 +479,9 @@ function renderText() {
   document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
   document.getElementById("footerMode").textContent = ANALYSIS.endpoint ? "" : t("footer_mode_demo");
   document.getElementById("homeDemoNote").textContent = ANALYSIS.endpoint
-    ? (getLang() === "ar" ? "التحليل شغال." : "Analysis is live.")
+    ? (getLang() === "ar" ? "التحليل مُفعَّل." : "Analysis is live.")
     : (getLang() === "ar"
-      ? "النسخة دي بتشتغل بنتايج تجريبية: مفتاح التحليل مقفول، فكل نتيجة بتشوفها نموذج محفوظ ومكتوب عليها كده."
+      ? "هذه النسخة تعمل بنتائج تجريبية: مفتاح التحليل مغلق، فكل نتيجة تراها نموذج محفوظ ومكتوب عليه ذلك."
       : "This build runs on demo output: the analysis switch is off, so every result you see here is a stored sample, clearly labelled.");
 
   const sourceList = document.getElementById("sourceList");

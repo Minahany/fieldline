@@ -565,8 +565,7 @@ body.sheet-open { overflow: hidden; }
 body, .sheet, .nav, .card, .panel { transition: background-color .28s ease, color .28s ease, border-color .28s ease; }
 
 @media (prefers-reduced-motion: reduce) {
-  .reveal-init { opacity: 1 !important; transform: none !important; }
-  .reveal-in { transition: none !important; }
+  .reveal-init, .reveal-in { opacity: 1 !important; transform: none !important; transition: none !important; animation: none !important; }
   .btn, .icon-btn, .lang-btn, .card, .panel, .stat, .sheet nav a, .cite, body, .sheet, .nav { transition: none !important; }
   .btn:hover, .icon-btn:hover, .lang-btn:hover { transform: none !important; }
 }
