@@ -20,7 +20,10 @@ you judge anything here as working.
 | Disease reference table | **Built** | 9 diseases, each with host crops, spread risk, three actions and a named public source. Shown in the report as general information, never as something read from the photo. |
 | Photo metadata stripping | **Built and verified** | EXIF/GPS/text chunks are removed inside the Worker before the image is sent to the model. The test adds fake EXIF and checks it does not reach the model. |
 | District alert rule | **Specified, not built** | Three or more reports of the same disease in one district within seven days. Every alert is marked unconfirmed. In the demo every report is labelled sample data. |
-| Site, screens, user flow | **Not built** | Owned by the team; the user flow is still being edited. |
+| Site (`index.html`, `styles.css`, `app.js`) | **Built, running on demo output** | Six views: Home, Check a leaf, Result, District board, How it works, About. One nav bar, dark, English. Every result is labelled demo output until the endpoint is set. |
+| Photo-quality gate | **Built** | Runs in the browser before anything is sent: size, brightness and a sharpness score produce a specific retake reason, with an "analyse anyway" option. |
+| District board split | **Built** | Amber "unconfirmed district cluster" cards (3+ same disease, one district, 7 days) are visually separate from dashed grey single reports. Recency filter 7 / 14 / 30 days, default 14. |
+| Share summary | **Built** | Builds a text summary for an extension officer; the photo goes only through the phone's share sheet when the user taps it. Falls back to saving a .txt on the device. |
 | Accuracy on real farms | **Not measured** | Five public photos were tried; two of them were not leaf close-ups. A real accuracy test has not been run. |
 
 ## How the analysis path works
@@ -124,6 +127,26 @@ What can honestly be said:
 - `test-local.mjs` — local test with a stubbed model; also proves EXIF stripping (`node test-local.mjs <photo.jpg>`).
 - `test-live.mjs` — runs a folder of photos against a deployed Worker (`node test-live.mjs <worker-url> <photo-dir>`).
 - `test-results-2026-12-20.md` — what the real model returned for five public photos.
+
+## The site
+
+Open `index.html` with any static server (or the repo's GitHub Pages later). It is one page with
+hash routes: `#home`, `#check`, `#result`, `#district`, `#how`, `#about`.
+
+- The header carries a `DEMO MODE` badge while `ANALYSIS.endpoint` is empty, every result opens
+  with a demo banner, every district card carries a sample-data badge, and any shared summary is
+  marked as demo output.
+- The district rule lives in one function, `splitReports()`: clusters need three reports of the
+  same disease in one district inside seven days; single reports are shown separately and are
+  explicitly not alerts.
+- The recency filter changes what is displayed, never the alert threshold.
+
+## Accuracy set (ready, not yet run)
+
+`test/` work uses 27 labelled leaf photos from the public PlantVillage dataset (3 each for tomato
+late blight, tomato early blight, tomato Septoria leaf spot, tomato healthy, potato late blight,
+potato early blight, grape black rot, maize northern leaf blight, maize common rust). Run
+`node test-live.mjs <worker-url> <photo-dir>` once the live path is switched on.
 
 ## Deploying (when the go-ahead comes)
 
