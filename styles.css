@@ -353,7 +353,7 @@ html[dir="rtl"] .eyebrow { letter-spacing: 0; font-size: 13px; }
   width: 100%; padding: 12px 14px; border-radius: 12px; border: 1px solid var(--line-strong);
   background: var(--paper-2); color: var(--ink); font-size: 15px;
 }
-.field select:focus, .field input:focus { border-color: var(--green-2); outline: none; }
+.field select:focus, .field input:focus { border-color: var(--green-2); outline: none; box-shadow: 0 0 0 3px var(--amber-soft), 0 0 0 5px var(--amber); }
 .privacy { font-size: 12.5px; color: var(--faint); display: flex; gap: 8px; align-items: flex-start; margin: 14px 0 18px; }
 .privacy svg { width: 15px; height: 15px; flex: none; margin-top: 2px; }
 .form-actions { display: flex; gap: 10px; flex-wrap: wrap; }
@@ -528,3 +528,8 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 46px 0 40
 [data-theme="dark"] .owner-role { color: #8fd0b4; }
 .owner-line { font-size: 13.5px; color: var(--muted); }
 .credit { font-size: 12.5px; color: var(--muted); margin-top: 10px; }
+
+/* unreliable class tag, warning note, and the not-reliable table rows */
+.tag { display: inline-block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 2px 8px; margin-inline-start: 6px; vertical-align: middle; }
+.note.warn { border-inline-start: 3px solid var(--amber); padding-inline-start: 12px; }
+tr.unreliable td { background: color-mix(in srgb, var(--amber) 7%, transparent); }

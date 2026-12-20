@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220h";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220h";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220j";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220j";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -141,7 +141,7 @@ function renderResult(data) {
   const banner = document.getElementById("demoBanner");
   body.innerHTML = "";
   banner.hidden = !data.demo;
-  if (data.demo) banner.textContent = data.photoAnalysed === false ? t("demo_no_photo") : (t("demo_label") || DEMO_LABEL);
+  if (data.demo) banner.textContent = data.demoBusy ? t("busy_note") : (data.photoAnalysed === false ? t("demo_no_photo") : (t("demo_label") || DEMO_LABEL));
 
   const fromPhoto = el("section", "block from-photo");
   fromPhoto.setAttribute("aria-labelledby", "fromPhotoHeading");
@@ -152,7 +152,11 @@ function renderResult(data) {
   const head = el("div", "result-head");
   if (data.status === "not_sure") head.appendChild(el("h3", "disease", t("result_not_sure")));
   else if (data.status === "outside_list") head.appendChild(el("h3", "disease", t("result_outside")));
-  else head.appendChild(el("h3", "disease", data.reference ? diseaseName(data.reference.name, lang()) : (data.disease || "—")));
+  else {
+    const nameShown = data.reference ? diseaseName(data.reference.name, lang()) : (data.disease || "—");
+    const probable = data.confidence_band === "medium" && data.status === "diagnosis";
+    head.appendChild(el("h3", "disease", (probable ? t("result_probable") : "") + nameShown));
+  }
   fromPhoto.appendChild(head);
 
   const bandNames = { high: { en: "high", ar: "عالي" }, medium: { en: "medium", ar: "متوسط" }, low: { en: "low", ar: "منخفض" } };
@@ -161,13 +165,20 @@ function renderResult(data) {
     ? t("result_not_sure_note")
     : data.status === "outside_list"
       ? t("result_outside_note")
-      : t("estimate") + ": " + band + ". " + t("estimate_note");
+      : data.confidence_band === "medium"
+        ? t("estimate") + ": " + band + ". " + t("estimate_medium")
+        : t("estimate") + ": " + band + ". " + t("estimate_note");
   fromPhoto.appendChild(el("p", "estimate", estimate));
   const ar = lang() === "ar" ? data.ar || null : null;
   const refAr = lang() === "ar" ? ((ar && ar.reference) || (data.reference && data.reference.ar) || null) : null;
   const reason = (ar && ar.confidence_reason) || data.confidence_reason;
   const seen = (ar && ar.visual_evidence) || data.visual_evidence;
   if (reason) fromPhoto.appendChild(el("p", "evidence", reason));
+  const LOW_TRUST = ["septoria leaf spot", "early blight"];
+  const namedDisease = String((data.reference && data.reference.name) || data.disease || "").toLowerCase();
+  if (data.status === "diagnosis" && LOW_TRUST.some((d) => namedDisease === d)) {
+    fromPhoto.appendChild(el("p", "note warn", t("low_trust_note")));
+  }
   if (data.runner_up && data.runner_up !== "none" && data.status === "diagnosis") {
     fromPhoto.appendChild(el("p", "evidence", t("result_runner_up") + " " + data.runner_up + "."));
   }
@@ -293,7 +304,13 @@ async function renderEvidence() {
     for (const row of data.by_class) {
       const tr = document.createElement("tr");
       const cls = classLabel(row.class, arabic);
-      tr.appendChild(el("td", null, cls));
+      const clsCell = el("td", null, cls);
+      const rawCls = String(row.class).toLowerCase();
+      if (rawCls.includes("septoria") || rawCls.includes("early_blight") || rawCls.includes("early blight")) {
+        tr.className = "unreliable";
+        clsCell.appendChild(el("span", "tag", " " + t("evidence_row_tag")));
+      }
+      tr.appendChild(clsCell);
       tr.appendChild(el("td", null, String(row.n)));
       tr.appendChild(el("td", null, row.correct + " / " + row.n + " (" + row.percent + "%)"));
       tbody.appendChild(tr);
@@ -417,7 +434,16 @@ async function runAnalysis(photo, district, crop) {
     renderResult(window.__lastResult);
     location.hash = "#result";
   } catch (err) {
-    alert(ANALYSIS.endpoint ? t("analyse_fail") : t("read_fail"));
+    const message = String((err && err.message) || "");
+    if (ANALYSIS.endpoint && !/read|decode|image|blob/i.test(message)) {
+      const busy = { ...SAMPLE_RESULT, demo: true, demoBusy: true, photoAnalysed: false, crop };
+      window.__lastPhoto = null;
+      window.__lastResult = { ...busy, district, crop };
+      renderResult(window.__lastResult);
+      location.hash = "#result";
+    } else {
+      alert(ANALYSIS.endpoint ? t("analyse_fail") : t("read_fail"));
+    }
   } finally {
     btn.disabled = false;
     btn.textContent = label;
@@ -425,6 +451,7 @@ async function runAnalysis(photo, district, crop) {
 }
 
 function renderText() {
+  document.title = t("doc_title");
   document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
   document.getElementById("footerMode").textContent = ANALYSIS.endpoint ? "" : t("footer_mode_demo");
   document.getElementById("homeDemoNote").textContent = ANALYSIS.endpoint
