@@ -80,6 +80,10 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* keep off-canvas decorations and the icon sprite from creating a sideways scroll on small phones */
+html, body { overflow-x: clip; }
+svg[aria-hidden="true"] { overflow: hidden; }
+
 html[dir="rtl"] body { font-family: var(--arabic); }
 
 /* paper grain, barely there */
