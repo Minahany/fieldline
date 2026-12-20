@@ -164,7 +164,7 @@ function renderResult(data) {
       : t("estimate") + ": " + band + ". " + t("estimate_note");
   fromPhoto.appendChild(el("p", "estimate", estimate));
   const ar = lang() === "ar" ? data.ar || null : null;
-  const refAr = ar && ar.reference ? ar.reference : (data.reference && data.reference.ar) || null;
+  const refAr = lang() === "ar" ? ((ar && ar.reference) || (data.reference && data.reference.ar) || null) : null;
   const reason = (ar && ar.confidence_reason) || data.confidence_reason;
   const seen = (ar && ar.visual_evidence) || data.visual_evidence;
   if (reason) fromPhoto.appendChild(el("p", "evidence", reason));
