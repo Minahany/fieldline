@@ -13,11 +13,11 @@ import { findDisease, GENERAL_ACTIONS, NOT_SURE_ACTIONS } from "./reference.js";
  * Nothing else in the site should branch on demo vs live. Read DEMO_MODE from here.
  */
 export const ANALYSIS = {
-  endpoint: "",
-  demo: true
+  endpoint: "https://baraka-ai.minahany.workers.dev/fieldline",
+  demo: false
 };
 
-/** The live route, ready to switch on. Empty `endpoint` above keeps the site on demo output. */
+/** The live route. It is switched on in `ANALYSIS.endpoint` above; set that back to "" for demo. */
 export const LIVE_ENDPOINT = "https://baraka-ai.minahany.workers.dev/fieldline";
 
 export const DEMO_LABEL =
