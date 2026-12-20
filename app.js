@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220z";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220z";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221a";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221a";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -284,43 +284,20 @@ function classLabel(cls, arabic) {
 let evidenceLoaded = false;
 async function renderEvidence() {
   if (evidenceLoaded) return;
-  const verdict = document.getElementById("evidenceVerdict");
-  const tbody = document.querySelector("#evidenceTable tbody");
-  const bandPanel = document.getElementById("bandPanel");
   const confusionPanel = document.getElementById("confusionPanel");
+  if (!confusionPanel) return;
   try {
-    const res = await fetch("evidence/accuracy-heldout.json", { cache: "no-store" });
+    const res = await fetch("evidence/accuracy-v3.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     evidenceLoaded = true;
-    const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
-    const d = data.diseased, h = data.healthy;
     const arabic = lang() === "ar";
-    verdict.className = "verdict " + (d.percent >= 70 ? "pass" : "miss");
-    verdict.textContent = arabic
-      ? "من " + data.photos + " صورة: سمّى المرض صح في " + d.correct + " من " + d.n + " ورقة مريضة (" + d.percent + "٪)، وأعاد «غير متأكد» في " + h.correct + " من " + h.n + " ورقة سليمة (" + h.percent + "٪). الحد الذي حددناه قبل التشغيل كان ٧٠٪ للأوراق المريضة، فقد أُلغي هذا الادعاء من الموقع ويرى الناس الرقم كما هو."
-      : "Across " + data.photos + " photos: the disease was named correctly on " + d.correct + " of " + d.n + " diseased leaves (" + d.percent + "%), and \"not sure\" came back on " + h.correct + " of " + h.n + " healthy leaves (" + h.percent + "%). The bar set before the run was 70% on diseased leaves, so the claim was dropped from this site and the number is published instead.";
-    tbody.innerHTML = "";
-    for (const row of data.by_class) {
-      const tr = document.createElement("tr");
-      const cls = classLabel(row.class, arabic);
-      const clsCell = el("td", null, cls);
-      const rawCls = String(row.class).toLowerCase();
-      if (rawCls.includes("septoria") || rawCls.includes("early_blight") || rawCls.includes("early blight")) {
-        tr.className = "unreliable";
-        clsCell.appendChild(el("span", "tag", " " + t("evidence_row_tag")));
-      }
-      tr.appendChild(clsCell);
-      tr.appendChild(el("td", null, String(row.n)));
-      tr.appendChild(el("td", null, row.correct + " / " + row.n + " (" + row.percent + "%)"));
-      tbody.appendChild(tr);
-    }
-    // What it confuses with what: computed here from the per-photo rows in the same JSON.
+    const title = (w) => String(w || "").charAt(0).toUpperCase() + String(w || "").slice(1);
     const confusions = {};
     for (const row of data.rows || []) {
-      if (row.verdict === "correct" || row.verdict === "error") continue;
-      const said = row.status === "not_sure" ? (arabic ? "غير متأكد" : "not sure") : classLabel(row.disease || "—", arabic);
-      const key = classLabel(row.expected, arabic) + " → " + said;
+      if (!row.disease || row.status !== "diagnosis") continue;
+      if (String(row.expected).toLowerCase() === String(row.disease).toLowerCase()) continue;
+      const key = classLabel(row.class, arabic) + " → " + diseaseName(title(row.disease), arabic);
       confusions[key] = (confusions[key] || 0) + 1;
     }
     const top = Object.entries(confusions).sort((a, b) => b[1] - a[1]).slice(0, 5);
@@ -336,17 +313,9 @@ async function renderEvidence() {
         confusionPanel.appendChild(p);
       }
     }
-
-    bandPanel.innerHTML = "";
-    const bandLabel = { high: { en: "high", ar: "عالي" }, medium: { en: "medium", ar: "متوسط" }, low: { en: "low", ar: "منخفض" }, healthy: { en: "healthy leaf", ar: "ورقة سليمة" } };
-    for (const [key, value] of Object.entries(data.by_confidence)) {
-      const p = el("p", "band-row");
-      p.appendChild(el("strong", null, (bandLabel[key] || { en: key, ar: key })[lang()] + ": "));
-      p.appendChild(document.createTextNode(value.correct + " / " + value.n + " (" + pct(value.correct, value.n) + "%)"));
-      bandPanel.appendChild(p);
-    }
   } catch (err) {
-    verdict.textContent = t("evidence_unavailable");
+    const verdict = document.getElementById("evidenceVerdict");
+    if (verdict) verdict.textContent = t("evidence_unavailable");
   }
 }
 
