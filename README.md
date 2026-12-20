@@ -16,7 +16,7 @@ before judging anything here as working.
 
 | Part | State | Notes |
 | --- | --- | --- |
-| Worker code (`worker.js`) | **Built, tested locally, not deployed** | Runs end to end against a stubbed model in `test-local.mjs`. Deployment needs a Cloudflare account and a model key. |
+| Worker code (`worker.js`) | **Built, tested locally, not deployed** | Runs end to end against a stubbed model in `test-local.mjs`. Deployment needs a Cloudflare account and a model key. A placeholder Worker does exist at `fieldline-ai.minahany.workers.dev` from earlier testing: it returns a test response, it holds no key, and the analysis endpoint is not wired to it. |
 | Live vision call | **Tested, currently switched off** | Real calls were made on 20 Dec 2026 on the free tier, with results recorded in `test-results-2026-12-20.md`. The site calls no model today. |
 | Disease reference table | **Built** | 9 diseases, each with host crops, spread risk, three actions and a named public source. Shown in the report as general information, never as something read from the photo. |
 | Photo metadata stripping | **Built and verified** | EXIF/GPS/text chunks are removed inside the Worker before the image is sent to the model. The test adds fake EXIF and checks it does not reach the model. |
