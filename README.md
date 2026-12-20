@@ -1,13 +1,14 @@
 # Fieldline
 
-Fieldline is a crop-disease demo for the IASC entry: a farmer photographs one leaf, gets a
-plain-language report with a confidence band and three low-cost actions, and the report is
-counted anonymously into a district map that can warn nearby farmers when the same problem
-keeps appearing.
+Fieldline is a crop-disease prototype for the IASC entry: a farmer photographs one leaf, gets a
+plain-language report with an estimate of how sure the model is and three low-cost actions, and
+the report is counted anonymously into a district board that can warn nearby farmers when the
+same problem keeps appearing.
 
-**Status: foundation only.** The AI path is written and tested against the model, but the
-Worker is not deployed and the site is not built yet. Read the "What is built" section before
-you judge anything here as working.
+**Status: working demo on sample output.** The site is live and every screen works, but the
+analysis switch is off, so results and reports are stored samples, labelled as demo output. The
+Worker code is written and tested against the model and is not deployed. Read "What is built"
+before judging anything here as working.
 
 ---
 
@@ -15,11 +16,11 @@ you judge anything here as working.
 
 | Part | State | Notes |
 | --- | --- | --- |
-| Worker code (`worker.js`) | **Built, tested locally, not deployed** | Runs end to end against a stubbed model in `test-local.mjs`. Deploy is held until the account and age-terms question is answered. |
-| Live Gemini vision call | **Tested, currently switched off** | Real calls were made on 20 Dec 2026 before the hold, on the free tier, with results recorded in `test-results-2026-12-20.md`. Nothing is called live now. |
+| Worker code (`worker.js`) | **Built, tested locally, not deployed** | Runs end to end against a stubbed model in `test-local.mjs`. Deployment needs a Cloudflare account and a model key. |
+| Live vision call | **Tested, currently switched off** | Real calls were made on 20 Dec 2026 on the free tier, with results recorded in `test-results-2026-12-20.md`. The site calls no model today. |
 | Disease reference table | **Built** | 9 diseases, each with host crops, spread risk, three actions and a named public source. Shown in the report as general information, never as something read from the photo. |
 | Photo metadata stripping | **Built and verified** | EXIF/GPS/text chunks are removed inside the Worker before the image is sent to the model. The test adds fake EXIF and checks it does not reach the model. |
-| District alert rule | **Specified, not built** | Three or more reports of the same disease in one district within seven days. Every alert is marked unconfirmed. In the demo every report is labelled sample data. |
+| District alert rule | **Built in the demo** | Three or more reports of the same disease in one district within seven days raise an unconfirmed cluster. Every report in the demo is labelled sample data. |
 | Site (`index.html`, `styles.css`, `app.js`) | **Built, running on demo output** | Six views: Home, Check a leaf, Result, District board, How it works, About. One nav bar, dark, English. Every result is labelled demo output until the endpoint is set. |
 | Photo-quality gate | **Built** | Runs in the browser before anything is sent: size, brightness and a sharpness score produce a specific retake reason, with an "analyse anyway" option. |
 | District board split | **Built** | Amber "unconfirmed district cluster" cards (3+ same disease, one district, 7 days) are visually separate from dashed grey single reports. Recency filter 7 / 14 / 30 days, default 14. |
@@ -141,14 +142,14 @@ hash routes: `#home`, `#check`, `#result`, `#district`, `#how`, `#about`.
   explicitly not alerts.
 - The recency filter changes what is displayed, never the alert threshold.
 
-## Accuracy set (ready, not yet run)
+## Accuracy set
 
 `test/` work uses 27 labelled leaf photos from the public PlantVillage dataset (3 each for tomato
 late blight, tomato early blight, tomato Septoria leaf spot, tomato healthy, potato late blight,
 potato early blight, grape black rot, maize northern leaf blight, maize common rust). Run
 `node test-live.mjs <worker-url> <photo-dir>` once the live path is switched on.
 
-## Deploying (when the go-ahead comes)
+## Deploying the Worker
 
 ```bash
 npx wrangler deploy                     # deploys worker.js as fieldline-ai

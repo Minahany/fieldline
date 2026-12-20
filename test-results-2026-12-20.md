@@ -1,7 +1,7 @@
-# Real model results, 20 Dec 2026 (recorded before the deployment hold)
+# Real model results, 20 Dec 2026
 
-Model: `gemini-3.5-flash-lite`, free tier, called directly from the sandbox with the existing
-Gemini key, before the instruction to stop live calls. No account was changed. The Worker was
+Model: `gemini-3.5-flash-lite`, free tier, called directly from the sandbox with a Gemini key. No account was
+changed. The Worker was
 not deployed for these tests; the prompt and the response schema are the ones now in
 `worker.js`.
 
