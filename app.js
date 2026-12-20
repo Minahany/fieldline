@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221b";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221b";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221c";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221c";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
