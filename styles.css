@@ -147,3 +147,20 @@ section[hidden]{display:none !important}
   main{padding:16px 16px 48px}
   .view h1{font-size:26px}
 }
+
+/* hash navigation must not hide the page title behind the sticky header */
+section.view{scroll-margin-top:84px}
+@media (max-width:620px){section.view{scroll-margin-top:104px}}
+
+/* keyboard + screen reader affordances */
+.skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:var(--accent-ink);padding:10px 14px;border-radius:0 0 10px 0;z-index:50}
+.skip:focus{left:0}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+.btn:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.result-head .disease{font-size:24px;font-weight:700;margin:0}
+.estimate{margin:4px 0 10px;color:var(--ink-2);font-size:14px}
+.eyebrow{font-size:12px;font-weight:500;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-2)}
+
+/* the report table scrolls inside its own box instead of widening the page */
+.table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
+.table{min-width:520px}

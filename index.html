@@ -10,9 +10,10 @@
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<a class="skip" href="#main">Skip to content</a>
 <header class="topbar">
   <a class="brand" href="#home"><img class="brand-mark" src="logo-dark.svg" alt="" width="26" height="26"><span>Fieldline</span></a>
-  <nav>
+  <nav aria-label="Main">
     <a href="#check">Check leaf</a>
     <a href="#district">Board</a>
     <a href="#how">How it works</a>
@@ -21,7 +22,7 @@
   <span class="mode-badge" id="modeBadge">Demo mode</span>
 </header>
 
-<main>
+<main id="main">
   <section id="home" class="view">
     <h1>Photograph one leaf. Find out what is wrong, and whether your district should know.</h1>
     <p class="lead">
@@ -95,8 +96,8 @@
 
   <section id="result" class="view" hidden>
     <h1>Result</h1>
-    <p class="demo-banner" id="demoBanner" hidden></p>
-    <div id="resultBody"></div>
+    <p class="demo-banner" id="demoBanner" role="status" hidden></p>
+    <div id="resultBody" aria-live="polite"></div>
     <div class="cta-row">
       <button class="btn primary" id="reportBtn">Add to board</button>
       <button class="btn" id="shareBtn">Share summary</button>
@@ -128,10 +129,12 @@
     <p class="note">One or two reports. These are not alerts: they are worth a look, nothing more.</p>
     <div id="singleList" class="single-list"></div>
     <h2>Reports in the selected period</h2>
-    <table class="table" id="reportTable">
-      <thead><tr><th>District</th><th>Crop</th><th>Disease</th><th>Date</th><th>Status</th></tr></thead>
-      <tbody></tbody>
-    </table>
+    <div class="table-wrap">
+      <table class="table" id="reportTable">
+        <thead><tr><th>District</th><th>Crop</th><th>Disease</th><th>Date</th><th>Status</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
   </section>
 
   <section id="how" class="view" hidden>

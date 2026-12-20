@@ -140,19 +140,30 @@ function renderResult(data) {
   const banner = document.getElementById("demoBanner");
   body.innerHTML = "";
   banner.hidden = !data.demo;
-  if (data.demo) banner.textContent = DEMO_LABEL;
+  if (data.demo) {
+    banner.textContent = data.photoAnalysed === false
+      ? "Demo output: no photo was analysed. This is a stored sample result, shown so the flow can be seen."
+      : DEMO_LABEL;
+  }
 
   const fromPhoto = el("section", "block from-photo");
-  fromPhoto.appendChild(el("p", "eyebrow", "From your photo"));
+  fromPhoto.setAttribute("aria-labelledby", "fromPhotoHeading");
+  const eyebrow = el("h2", "eyebrow", "From your photo");
+  eyebrow.id = "fromPhotoHeading";
+  fromPhoto.appendChild(eyebrow);
+
   const head = el("div", "result-head");
   if (data.status === "not_sure") {
-    head.appendChild(el("span", "disease", "Not sure from this photo"));
+    head.appendChild(el("h3", "disease", "Not sure from this photo"));
   } else {
-    head.appendChild(el("span", "disease", data.disease || "Unnamed problem"));
-    head.appendChild(el("span", "band " + (data.confidence_band || "low"), "Estimated: " + (data.confidence_band || "low")));
+    head.appendChild(el("h3", "disease", data.disease || "Unnamed problem"));
   }
   fromPhoto.appendChild(head);
-  fromPhoto.appendChild(el("p", "estimate-note", "An estimate from one photo, not a confirmed diagnosis."));
+
+  const estimate = data.status === "not_sure"
+    ? "The photo was not clear enough to name a problem. This is not a diagnosis."
+    : "Estimated: " + (data.confidence_band || "low") + ". An estimate from one photo, not a confirmed diagnosis.";
+  fromPhoto.appendChild(el("p", "estimate", estimate));
   if (data.confidence_reason) fromPhoto.appendChild(el("p", "evidence", data.confidence_reason));
   if (Array.isArray(data.visual_evidence) && data.visual_evidence.length) {
     fromPhoto.appendChild(el("p", "evidence", "What the model saw: " + data.visual_evidence.join(", ")));
@@ -160,7 +171,10 @@ function renderResult(data) {
   body.appendChild(fromPhoto);
 
   const general = el("section", "block general-info");
-  general.appendChild(el("p", "eyebrow", "General information, not from your photo"));
+  general.setAttribute("aria-labelledby", "generalHeading");
+  const generalHeading = el("h2", "eyebrow", "General information, not from your photo");
+  generalHeading.id = "generalHeading";
+  general.appendChild(generalHeading);
   if (data.reference) {
     const dl = el("dl");
     const add = (k, v) => { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); };
@@ -173,7 +187,7 @@ function renderResult(data) {
     general.appendChild(el("p", "note", "This problem is not in our reference table, so the steps below are general."));
   }
 
-  general.appendChild(el("h2", "block-title", data.status === "not_sure" ? "What to do next" : "General steps for this problem"));
+  general.appendChild(el("h3", "block-title", data.status === "not_sure" ? "What to do next" : "General steps for this problem"));
   const list = el("ol", "actions");
   for (const action of data.actions || []) {
     const li = el("li");
@@ -307,12 +321,15 @@ async function runAnalysis(photo, district, crop) {
   try {
     const result = await analyseLeaf(photo || new Blob([], { type: "image/jpeg" }));
     result.crop = result.crop || crop;
+    result.photoAnalysed = Boolean(photo);
     window.__lastPhoto = photo || null;
     window.__lastResult = { ...result, district, crop };
     renderResult(window.__lastResult);
     location.hash = "#result";
   } catch (err) {
-    alert("Could not analyse that photo. Try again, or use a smaller JPEG.");
+    alert(ANALYSIS.endpoint
+      ? "Could not reach the analysis service. Check your connection and try again; your photo was not stored."
+      : "Could not read that photo. Try a different JPEG.");
   } finally {
     btn.disabled = false;
     btn.textContent = "Analyse";
