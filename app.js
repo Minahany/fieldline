@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220u";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220u";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220v";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220v";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -444,6 +444,36 @@ async function runAnalysis(photo, district, crop) {
   }
 }
 
+
+// Reveal on scroll. The hidden state is added here, never in the base CSS, so a page
+// without JavaScript shows everything.
+let revealObserver = null;
+function initReveal() {
+  const reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !("IntersectionObserver" in window)) return;
+  const view = [...document.querySelectorAll(".view")].find((v) => !v.hidden);
+  if (!view) return;
+  const targets = [...view.querySelectorAll(".card, .stat, .panel, .section, .specimen, .owner-card, .solves li")]
+    .filter((el) => !el.classList.contains("reveal-in") && !el.closest(".sheet"));
+  if (!targets.length) return;
+  if (!revealObserver) {
+    revealObserver = new IntersectionObserver((entries) => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        entry.target.classList.add("reveal-in");
+        revealObserver.unobserve(entry.target);
+      }
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+  }
+  targets.forEach((el, index) => {
+    const rect = el.getBoundingClientRect();
+    if (rect.top < window.innerHeight * 0.92) return; // already in view: leave it alone
+    el.classList.add("reveal-init");
+    el.style.transitionDelay = Math.min(index % 4, 3) * 55 + "ms";
+    revealObserver.observe(el);
+  });
+}
+
 function renderText() {
   document.title = t("doc_title");
   document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
@@ -564,13 +594,14 @@ function wireOnce() {
     renderEvidence();
     showView();
   });
-  window.addEventListener("hashchange", showView);
+  window.addEventListener("hashchange", () => { showView(); initReveal(); });
 }
 
 setLanguage(savedLanguage(), { remember: false });
 wireOnce();
 renderText();
 showView();
+if (document.readyState !== "loading") setTimeout(initReveal, 60); else document.addEventListener("DOMContentLoaded", () => setTimeout(initReveal, 60));
 document.addEventListener("fieldline:lang", () => {
   document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
   document.getElementById("footerMode").textContent = ANALYSIS.endpoint ? "" : t("footer_mode_demo");
