@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220l";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220l";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220m";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220m";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -422,6 +422,8 @@ let pendingForce = false;
 
 async function runAnalysis(photo, district, crop) {
   const btn = document.getElementById("analyseBtn");
+  if (window.hideCheckError) window.hideCheckError();
+  window.__lastAttempt = { photo, district, crop };
   btn.disabled = true;
   const label = btn.textContent;
   btn.textContent = getLang() === "ar" ? "بيحلّل…" : "Analysing…";
@@ -435,15 +437,7 @@ async function runAnalysis(photo, district, crop) {
     location.hash = "#result";
   } catch (err) {
     const message = String((err && err.message) || "");
-    if (ANALYSIS.endpoint && !/read|decode|image|blob/i.test(message)) {
-      const busy = { ...SAMPLE_RESULT, demo: true, demoBusy: true, photoAnalysed: false, crop };
-      window.__lastPhoto = null;
-      window.__lastResult = { ...busy, district, crop };
-      renderResult(window.__lastResult);
-      location.hash = "#result";
-    } else {
-      alert(ANALYSIS.endpoint ? t("analyse_fail") : t("read_fail"));
-    }
+    window.showCheckError(/read|decode|image|blob/i.test(message) ? t("read_fail") : t("check_err_analysis"));
   } finally {
     btn.disabled = false;
     btn.textContent = label;
@@ -472,13 +466,49 @@ function renderText() {
 }
 
 function wireOnce() {
+  const errorPanel = document.getElementById("analyseError");
+  const errorText = document.getElementById("analyseErrorText");
+  window.showCheckError = function (message) {
+    if (!errorPanel) return;
+    errorText.textContent = message;
+    errorPanel.hidden = false;
+    errorPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+  };
+  window.hideCheckError = function () { if (errorPanel) errorPanel.hidden = true; };
+
+  const sheet = document.getElementById("sheet");
+  const menuBtn = document.getElementById("menuBtn");
+  const setSheet = (open) => {
+    sheet.classList.toggle("open", open);
+    if (menuBtn) menuBtn.setAttribute("aria-expanded", String(open));
+    document.body.classList.toggle("sheet-open", open);
+  };
+  if (menuBtn) menuBtn.addEventListener("click", () => setSheet(true));
+  const sheetClose = document.getElementById("sheetClose");
+  if (sheetClose) sheetClose.addEventListener("click", () => setSheet(false));
+  sheet.querySelectorAll("nav a").forEach((a) => a.addEventListener("click", () => setSheet(false)));
+  document.addEventListener("keydown", (event) => { if (event.key === "Escape") setSheet(false); });
+  const langBtn2 = document.getElementById("langToggle2");
+  if (langBtn2) langBtn2.addEventListener("click", () => { setSheet(false); document.getElementById("langToggle").click(); });
+
+  const themeBtn = document.getElementById("themeToggle");
+  const applyTheme = (theme) => {
+    document.documentElement.dataset.theme = theme;
+    try { localStorage.setItem("fieldline-theme", theme); } catch (e) { /* private mode */ }
+    if (themeBtn) themeBtn.setAttribute("aria-pressed", String(theme === "dark"));
+  };
+  try {
+    const savedTheme = localStorage.getItem("fieldline-theme");
+    applyTheme(savedTheme || (window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"));
+  } catch (e) { applyTheme("light"); }
+  if (themeBtn) themeBtn.addEventListener("click", () => applyTheme(document.documentElement.dataset.theme === "dark" ? "light" : "dark"));
   document.getElementById("checkForm").addEventListener("submit", async (event) => {
     event.preventDefault();
     const photo = document.getElementById("photo").files[0];
     const district = document.getElementById("districtSelect").value;
     const crop = document.getElementById("crop").value.trim();
-    if (!district) { alert(t("choose_district")); return; }
-    if (!photo && ANALYSIS.endpoint) { alert(t("choose_photo")); return; }
+    if (!district) { window.showCheckError(t("check_err_district")); return; }
+    if (!photo && ANALYSIS.endpoint) { window.showCheckError(t("check_err_photo")); return; }
     if (photo && !pendingForce) {
       const quality = await checkPhotoQuality(photo);
       if (quality.reasons.length) {
@@ -492,6 +522,12 @@ function wireOnce() {
     qualityPanel.hidden = true;
     pendingForce = false;
     await runAnalysis(photo, district, crop);
+  });
+
+  const retryBtn = document.getElementById("retryBtn");
+  if (retryBtn) retryBtn.addEventListener("click", () => {
+    const last = window.__lastAttempt;
+    if (last) runAnalysis(last.photo, last.district, last.crop);
   });
 
   document.getElementById("retakeBtn").addEventListener("click", () => {

@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261220l">
+<link rel="stylesheet" href="styles.css?v=20261220m">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -87,9 +87,10 @@
       <div class="hero">
         <div>
           <p class="eyebrow" data-i18n="hero_eyebrow">IASC 2026 · crop disease</p>
-          <p class="hook"><span data-i18n="hook_text">Between 20% and 40% of the world's crops are lost to pests and disease every year. What does a farmer do with one bad leaf and no lab?</span> <a class="cite" href="https://www.fao.org/newsroom/detail/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/en" target="_blank" rel="noopener" data-i18n="hook_src">Source: FAO</a></p>
+          <p class="hook"><span data-i18n="hook_text">Between 20% and 40% of the world's crops are lost to pests and disease every year. What does a farmer do with one bad leaf and no lab?</span> <a class="cite" href="https://www.fao.org/newsroom/detail/New-standards-to-curb-the-global-spread-of-plant-pests-and-diseases/en" target="_blank" rel="noopener" data-i18n="hook_src">Source: FAO</a></p>
           <h1><span data-i18n="home_h1a">Photograph one leaf.</span> <span class="accent" data-i18n="home_h1b">Find out what is wrong, and whether your district should know.</span></h1>
           <p class="claim" data-i18n="home_claim">Three anonymous reports of the same disease in one district raise an unconfirmed warning for that district, free to the farmer, and the failure is published beside it.</p>
+          <p class="persona" data-i18n="home_persona">The user: a smallholder in Beheira.</p>
           <p class="lead" data-i18n="home_lead">Fieldline reads the photo, names the likely problem and says how sure it is, then gives three things you can do without spending much. Reports are counted anonymously, and when three farmers in the same district report the same problem in a week, the district gets a warning marked unconfirmed.</p>
           <div class="hero-cta">
             <a class="btn primary" href="#check" data-i18n="home_cta_check">Check a leaf</a>
@@ -140,18 +141,25 @@
           <div class="stat">
             <b>20–40%</b>
             <p data-i18n="problem_1">Crop pests and diseases destroy between 20% and 40% of global crop production every year (FAO).</p>
-            <a class="cite" href="https://www.fao.org/newsroom/detail/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/en" target="_blank" rel="noopener">FAO — plant pests and diseases</a>
+            <a class="cite" href="https://www.fao.org/newsroom/detail/New-standards-to-curb-the-global-spread-of-plant-pests-and-diseases/en" target="_blank" rel="noopener">FAO — plant pests and diseases</a>
           </div>
           <div class="stat">
             <b>US$220bn</b>
             <p data-i18n="problem_2">Plant pests and diseases cost the global economy around US$220 billion a year (FAO/IPPC).</p>
-            <a class="cite" href="https://www.ippc.int/en/news/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/" target="_blank" rel="noopener">IPPC / FAO, 2021</a>
+            <a class="cite" href="https://www.fao.org/newsroom/detail/New-standards-to-curb-the-global-spread-of-plant-pests-and-diseases/en" target="_blank" rel="noopener">IPPC / FAO, 2021</a>
           </div>
           <div class="stat">
             <b>⅓</b>
             <p data-i18n="problem_3">Smallholder farmers grow roughly a third of the world's food, and in Egypt most holdings are under one hectare (FAO).</p>
-            <a class="cite" href="https://www.fao.org/family-farming/detail/en/c/1621175/" target="_blank" rel="noopener">FAO — smallholder family farms</a>
+            <a class="cite" href="https://www.fao.org/newsroom/detail/small-family-farmers-produce-a-third-of-the-world-s-food/en" target="_blank" rel="noopener">FAO — smallholder family farms</a>
           </div>
+        </div>
+        <div class="egypt">
+          <p data-i18n="egypt_anchor">In Egypt, 414,100 feddans of tomato and 711,800 feddans of potato were planted in 2023/24.</p>
+          <p class="cite-row">
+            <a class="cite" href="https://en.amwalalghad.com/egypts-cultivated-land-rises-2-7-in-2023-24-on-expanded-wheat-potato-planting-capmas/" target="_blank" rel="noopener" data-i18n="egypt_src_1">CAPMAS via Amwal Al Ghad, 23 Oct 2025</a>
+            <a class="cite" href="https://www.fao.org/family-farming/detail/en/c/1750447/" target="_blank" rel="noopener" data-i18n="egypt_src_2">FAO — family farming, Egypt</a>
+          </p>
         </div>
         <ul class="solves">
           <li data-i18n="solves_1">A farmer gets a next step in seconds instead of waiting for a visit.</li>
@@ -254,6 +262,10 @@
           <div class="form-actions">
             <button class="btn primary" type="submit" id="analyseBtn" data-i18n="check_btn">Analyse</button>
             <button class="btn" type="button" id="sampleBtn2" data-i18n="check_sample_btn">See a sample report instead</button>
+          </div>
+          <div class="panel error" id="analyseError" hidden role="alert">
+            <p id="analyseErrorText" style="margin-bottom:12px"></p>
+            <button class="btn primary" type="button" id="retryBtn" data-i18n="check_retry">Try again</button>
           </div>
           <p class="note" data-i18n="check_limit"></p>
         </form>
@@ -450,6 +462,15 @@
         </article>
       </div>
       <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:20px;margin-bottom:10px" data-i18n="business_buyers_h">Who could buy</h2>
+        <p style="margin-bottom:10px" data-i18n="business_buyers">Egypt counted 6,027 agricultural cooperative societies in 2023/24.</p>
+        <p style="margin-bottom:10px" data-i18n="business_numbers">Our first price test is EGP 6,000 a year for one district feed.</p>
+        <p class="cite-row">
+          <a class="cite" href="https://www.capmas.gov.eg/mediaLanding/news/3332" target="_blank" rel="noopener" data-i18n="business_buyers_src_1">CAPMAS — agricultural cooperative activity, 16 Dec 2025</a>
+          <a class="cite" href="https://www.agrinewz.com/1430177" target="_blank" rel="noopener" data-i18n="business_buyers_src_2">Agricultural Pesticides Committee via Agrinews, 7 Jan 2026</a>
+        </p>
+      </div>
+      <div class="panel" style="margin-top:18px">
         <h2 style="font-size:20px;margin-bottom:10px" data-i18n="business_price_h">The price we would ask</h2>
         <p style="font-weight:700;margin-bottom:8px" data-i18n="business_price_1">Proposed, not settled: EGP 1,500 per district per month.</p>
         <p class="note" data-i18n="business_price_2">Why that number.</p>
@@ -471,6 +492,21 @@
       <div class="page-head">
         <p class="eyebrow" data-i18n="how_eyebrow">How it works</p>
         <h1 data-i18n="how_h">How it works</h1>
+      <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:20px;margin-bottom:10px" data-i18n="innov_h">What we do differently</h2>
+        <p style="margin-bottom:10px" data-i18n="innov_one">Fieldline turns a report a dealer buys into a warning the farmer can read.</p>
+        <p class="note" data-i18n="innov_gap">Plantix sells district-level disease signals to agribusiness, and PlantVillage Nuru gives free offline diagnosis.</p>
+        <p class="note" data-i18n="innov_gap_2">Neither puts a district warning in front of the farmer who reported it.</p>
+        <p class="cite-row" style="margin-top:10px">
+          <a class="cite" href="https://www.plantix.net/en/plantix-intelligence/" target="_blank" rel="noopener" data-i18n="innov_src_plantix">Plantix Intelligence</a>
+          <a class="cite" href="https://plantvillage.psu.edu/" target="_blank" rel="noopener" data-i18n="innov_src_nuru">PlantVillage (Penn State)</a>
+        </p>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:20px;margin-bottom:10px" data-i18n="how_why_ai_h">Why AI does this job</h2>
+        <p style="font-size:15px;line-height:1.6" data-i18n="how_why_ai">No rule and no database can look at a photograph and see a lesion.</p>
+      </div>
+
       </div>
       <ol class="steps">
         <li><span class="num">01</span><div><strong data-i18n="how_step1_h">1. The photo is cleaned before it leaves the phone</strong><span data-i18n="how_step1">The page shrinks the photo and the Worker strips EXIF.</span></div></li>
@@ -559,6 +595,6 @@
   </div>
 </footer>
 
-<script type="module" src="app.js?v=20261220l"></script>
+<script type="module" src="app.js?v=20261220m"></script>
 </body>
 </html>

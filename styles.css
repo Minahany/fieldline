@@ -21,7 +21,7 @@
   --ink: #12211a;
   --ink-2: #24382e;
   --muted: #5d6c63;
-  --faint: #8a988f;
+  --faint: #5b6a61;
   --line: rgba(18, 33, 26, 0.12);
   --line-strong: rgba(18, 33, 26, 0.22);
   --green: #0e3b2e;
@@ -50,7 +50,7 @@
   --ink: #f3efe2;
   --ink-2: #dfe6dc;
   --muted: #9cb0a4;
-  --faint: #7c8f84;
+  --faint: #a8bcae;
   --line: rgba(243, 239, 226, 0.13);
   --line-strong: rgba(243, 239, 226, 0.24);
   --green: #17573f;
@@ -536,3 +536,18 @@ tr.unreliable td { background: color-mix(in srgb, var(--amber) 7%, transparent);
 
 /* the one-sentence claim under the headline */
 .claim { margin-top: 14px; font-size: 15px; line-height: 1.55; border-inline-start: 3px solid var(--green); padding-inline-start: 14px; max-width: 64ch; }
+
+/* phone header: the CTA moves into the sheet below 520px so the bar fits */
+@media (max-width: 520px) { .nav-cta { display: none !important; } }
+body.sheet-open { overflow: hidden; }
+
+/* inline analysis error, never a browser popup */
+.panel.error { border-color: color-mix(in srgb, var(--danger, #b3261e) 45%, var(--line)); background: color-mix(in srgb, var(--danger, #b3261e) 6%, var(--card)); }
+.panel.error p { color: inherit; font-weight: 600; }
+
+/* persona line and the Egypt anchor */
+.persona { margin-top: 12px; font-size: 15px; color: var(--muted); max-width: 64ch; }
+.egypt { margin: 18px 0 6px; padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--r-m); background: var(--card); }
+.egypt p { font-size: 15px; line-height: 1.6; }
+.cite-row { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 10px; }
+.cite-row .cite { font-size: 12.5px; }
