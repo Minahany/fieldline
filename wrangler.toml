@@ -1,0 +1,11 @@
+name = "fieldline-ai"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+
+# The Gemini key is a Worker secret, never a var:
+#   npx wrangler secret put GEMINI_API_KEY
+# The origin that may call the Worker. Set it to the site's origin when the site exists;
+# "*" is only for local development.
+[vars]
+ALLOWED_ORIGINS = "*"
+MODEL = "gemini-3.5-flash-lite"
