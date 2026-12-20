@@ -450,7 +450,7 @@ export const STRINGS = {
     evidence_unknown_1: "الحقائق الغائبة مجهولة، وليست آمنة. وإن لم يكن المرض في الجدول الموثق، يقول التقرير ذلك ويحوّلك إلى مرشد.",
     evidence_unknown_2: "لوحة مبنية على بلاغات اختيارية إشارة، لا خريطة انتشار. تُظهر أين تنظر، ولا تقول كم ينتشر المرض.",
     evidence_unknown_3: "هذه ليست دقة ميدانية. هذه صور مقربة مختارة من مجموعة واحدة؛ وصورة هاتف في ضوء ضعيف أصعب.",
-    evidence_repro: "أعد التشغيل: node evidence/accuracy.mjs بمفتاح GEMINI_API_KEY الخاص بك. وصفوف المجموعة الثانية في evidence/accuracy-v3.json داخل المستودع.",
+    evidence_repro: "أعد التشغيل: node evidence/accuracy.mjs بمفتاح GEMINI_API_KEY الخاص بك. وصفوف المجموعة الثانية في evidence/accuracy-heldout.json داخل المستودع.",
     business_h: "الأعمال: من يدفع، ولماذا",
     business_lead: "فيلدلاين مجاني للمزارع. هذا قرار منتج لا أمل: من يستفيد أكثر من الإنذار المبكر أقل من يستطيع دفع ثمنه.",
     business_who_h: "من يدفع",
