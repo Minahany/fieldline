@@ -13,7 +13,7 @@ import { findDisease, GENERAL_ACTIONS, NOT_SURE_ACTIONS } from "./reference.js";
  * Nothing else in the site should branch on demo vs live. Read DEMO_MODE from here.
  */
 export const ANALYSIS = {
-  endpoint: "https://baraka-ai.minahany.workers.dev/fieldline",
+  endpoint: "https://fieldline-ai.minahany.workers.dev",
   demo: false
 };
 
