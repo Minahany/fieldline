@@ -400,6 +400,7 @@ async function runAnalysis(photo, district, crop) {
 
 function renderText() {
   document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
+  document.getElementById("footerMode").textContent = ANALYSIS.endpoint ? "" : t("footer_mode_demo");
   document.getElementById("homeDemoNote").textContent = ANALYSIS.endpoint
     ? (getLang() === "ar" ? "التحليل شغال." : "Analysis is live.")
     : (getLang() === "ar"
