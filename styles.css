@@ -533,3 +533,6 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 46px 0 40
 .tag { display: inline-block; font-size: 11px; letter-spacing: .04em; text-transform: uppercase; color: var(--amber); background: var(--amber-soft); border-radius: 999px; padding: 2px 8px; margin-inline-start: 6px; vertical-align: middle; }
 .note.warn { border-inline-start: 3px solid var(--amber); padding-inline-start: 12px; }
 tr.unreliable td { background: color-mix(in srgb, var(--amber) 7%, transparent); }
+
+/* the one-sentence claim under the headline */
+.claim { margin-top: 14px; font-size: 15px; line-height: 1.55; border-inline-start: 3px solid var(--green); padding-inline-start: 14px; max-width: 64ch; }

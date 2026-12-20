@@ -9,7 +9,7 @@
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="stylesheet" href="styles.css?v=20261220k">
+<link rel="stylesheet" href="styles.css?v=20261220l">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -89,6 +89,7 @@
           <p class="eyebrow" data-i18n="hero_eyebrow">IASC 2026 · crop disease</p>
           <p class="hook"><span data-i18n="hook_text">Between 20% and 40% of the world's crops are lost to pests and disease every year. What does a farmer do with one bad leaf and no lab?</span> <a class="cite" href="https://www.fao.org/newsroom/detail/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/en" target="_blank" rel="noopener" data-i18n="hook_src">Source: FAO</a></p>
           <h1><span data-i18n="home_h1a">Photograph one leaf.</span> <span class="accent" data-i18n="home_h1b">Find out what is wrong, and whether your district should know.</span></h1>
+          <p class="claim" data-i18n="home_claim">Three anonymous reports of the same disease in one district raise an unconfirmed warning for that district, free to the farmer, and the failure is published beside it.</p>
           <p class="lead" data-i18n="home_lead">Fieldline reads the photo, names the likely problem and says how sure it is, then gives three things you can do without spending much. Reports are counted anonymously, and when three farmers in the same district report the same problem in a week, the district gets a warning marked unconfirmed.</p>
           <div class="hero-cta">
             <a class="btn primary" href="#check" data-i18n="home_cta_check">Check a leaf</a>
@@ -126,31 +127,6 @@
             <a class="cite" href="#check" data-i18n="specimen_cta">Try your own</a>
           </div>
         </div>
-      </div>
-
-      <div class="section">
-        <div class="section-head">
-          <h2 data-i18n="home_promise_h">What a report gives you, and what it refuses to do</h2>
-        </div>
-        <div class="grid-2">
-          <article class="card">
-            <h3 data-i18n="home_get_h">What you get</h3>
-            <ul>
-              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_1">The likely problem, or an honest "not sure".</span></li>
-              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_2">An estimate you can act on: high, medium or low, measured against real photos. No made-up percentage.</span></li>
-              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_3">Three low-cost actions, plus what to check with an extension officer.</span></li>
-            </ul>
-          </article>
-          <article class="card">
-            <h3 data-i18n="home_not_h">What we do not do</h3>
-            <ul>
-              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_1">We do not replace an extension officer, and we do not sell you a spray.</span></li>
-              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_2">We do not store your photo. Crop, disease, district and date are all a report keeps.</span></li>
-              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_3">We do not force an answer when the photo is unclear, and we do not give a treatment for a disease we have no sourced facts for.</span></li>
-            </ul>
-          </article>
-        </div>
-        <p class="note" id="homeDemoNote" style="margin-top:16px"></p>
       </div>
 
       <div class="section">
@@ -201,6 +177,31 @@
           <span class="rule-chip alert"><span data-i18n="rule_4">Unconfirmed cluster · late blight</span></span>
         </div>
         <p class="note" style="margin-top:14px" data-i18n="rule_note">Same disease, same district, seven days. Every alert stays marked unconfirmed until a person checks it.</p>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <h2 data-i18n="home_promise_h">What a report gives you, and what it refuses to do</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="home_get_h">What you get</h3>
+            <ul>
+              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_1">The likely problem, or an honest "not sure".</span></li>
+              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_2">An estimate you can act on: high, medium or low, measured against real photos. No made-up percentage.</span></li>
+              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_3">Three low-cost actions, plus what to check with an extension officer.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="home_not_h">What we do not do</h3>
+            <ul>
+              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_1">We do not replace an extension officer, and we do not sell you a spray.</span></li>
+              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_2">We do not store your photo. Crop, disease, district and date are all a report keeps.</span></li>
+              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_3">We do not force an answer when the photo is unclear, and we do not give a treatment for a disease we have no sourced facts for.</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="note" id="homeDemoNote" style="margin-top:16px"></p>
       </div>
 
       <div class="section">
@@ -350,8 +351,18 @@
         <div class="table-wrap" style="border:0">
           <table class="table" id="evidenceTable">
             <thead><tr><th data-i18n="evidence_table_h">Per class</th><th>n</th><th data-i18n="th_status">Status</th></tr></thead>
-            <tbody></tbody>
+            <tbody>
+              <tr class="unreliable"><td>Tomato · Early blight<span class="tag"> not reliable yet</span></td><td>6</td><td>2 / 6 (33.3%)</td></tr>
+              <tr><td>Tomato · Late blight</td><td>6</td><td>6 / 6 (100%)</td></tr>
+              <tr class="unreliable"><td>Tomato · Septoria leaf spot<span class="tag"> not reliable yet</span></td><td>6</td><td>0 / 6 (0%)</td></tr>
+              <tr><td>Tomato · healthy</td><td>6</td><td>5 / 6 (83.3%)</td></tr>
+              <tr><td>Grape · Black rot</td><td>6</td><td>6 / 6 (100%)</td></tr>
+              <tr class="unreliable"><td>Potato · Early blight<span class="tag"> not reliable yet</span></td><td>6</td><td>2 / 6 (33.3%)</td></tr>
+              <tr><td>Potato · Late blight</td><td>6</td><td>6 / 6 (100%)</td></tr>
+              <tr><td>Potato · healthy</td><td>6</td><td>6 / 6 (100%)</td></tr>
+            </tbody>
           </table>
+          <p class="note" data-i18n="evidence_basis">Basis for every count: 6 photos per class.</p>
           <p class="note" data-i18n="evidence_unreliable"></p>
         </div>
         <p class="note" id="evidenceRepro" style="margin-top:14px" data-i18n="evidence_repro">Re-run it with your own key.</p>
@@ -361,7 +372,11 @@
         <div class="panel">
           <h2 style="font-size:20px;margin-bottom:6px" data-i18n="evidence_band_h">Does the confidence band mean anything?</h2>
           <p class="note" style="margin-bottom:12px" data-i18n="evidence_band_lead">This is the part that matters for a farmer.</p>
-          <div id="bandPanel"></div>
+          <div id="bandPanel">
+            <p class="band-row"><strong>medium: </strong>9 / 22 (40.9%)</p>
+            <p class="band-row"><strong>high: </strong>13 / 14 (92.9%)</p>
+            <p class="band-row"><strong>healthy leaf: </strong>11 / 12 (91.7%)</p>
+          </div>
         </div>
         <div class="panel">
           <h2 style="font-size:20px;margin-bottom:6px" data-i18n="evidence_confusion_h">What it confuses with what</h2>
@@ -433,6 +448,12 @@
             <li data-i18n="business_path_3">Then: licence the district feed to a dealer network.</li>
           </ul>
         </article>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:20px;margin-bottom:10px" data-i18n="business_price_h">The price we would ask</h2>
+        <p style="font-weight:700;margin-bottom:8px" data-i18n="business_price_1">Proposed, not settled: EGP 1,500 per district per month.</p>
+        <p class="note" data-i18n="business_price_2">Why that number.</p>
+        <p class="note warn" style="margin-top:10px" data-i18n="business_hyp">Every market claim on this page is a hypothesis until a payer signs.</p>
       </div>
       <div class="panel" style="margin-top:18px;border-color:color-mix(in srgb, var(--danger) 30%, var(--line))">
         <h2 style="font-size:20px;margin-bottom:14px" data-i18n="business_risk_h">What would kill it</h2>
@@ -538,6 +559,6 @@
   </div>
 </footer>
 
-<script type="module" src="app.js?v=20261220k"></script>
+<script type="module" src="app.js?v=20261220l"></script>
 </body>
 </html>
