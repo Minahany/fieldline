@@ -488,6 +488,7 @@ export const DISEASE_NAMES = {
   "Stem rust": { ar: "صدأ الساق" },
   "Bacterial blight (rice)": { ar: "اللفحة البكتيرية (الأرز)" },
   "Black rot (grape)": { ar: "العفن الأسود (العنب)" },
+  "Black rot": { ar: "العفن الأسود" },
   "Northern corn leaf blight": { ar: "لفحة أوراق الذرة الشمالية" },
   "Downy mildew (cucurbits)": { ar: "البياض الزغبي (القرعيات)" },
 };

@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220e";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220e";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220f";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220f";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -260,6 +260,16 @@ function renderDistrict() {
   }
 }
 
+function classLabel(cls, arabic) {
+  const raw = String(cls);
+  if (!arabic) return raw.replace(/___/g, " · ").replace(/_/g, " ");
+  const parts = raw.split("___");
+  const crop = parts[0] || "";
+  const dis = String(parts[1] || "").replace(/_/g, " ");
+  const disAr = dis.toLowerCase() === "healthy" ? "سليمة" : diseaseName(dis, "ar");
+  return cropList([crop], "ar") + " · " + disAr;
+}
+
 let evidenceLoaded = false;
 async function renderEvidence() {
   if (evidenceLoaded) return;
@@ -282,7 +292,7 @@ async function renderEvidence() {
     tbody.innerHTML = "";
     for (const row of data.by_class) {
       const tr = document.createElement("tr");
-      const cls = row.class.replace(/___/g, " · ").replace(/_/g, " ");
+      const cls = classLabel(row.class, arabic);
       tr.appendChild(el("td", null, cls));
       tr.appendChild(el("td", null, String(row.n)));
       tr.appendChild(el("td", null, row.correct + " / " + row.n + " (" + row.percent + "%)"));
@@ -292,8 +302,8 @@ async function renderEvidence() {
     const confusions = {};
     for (const row of data.rows || []) {
       if (row.verdict === "correct" || row.verdict === "error") continue;
-      const said = row.status === "not_sure" ? (arabic ? "مش متأكد" : "not sure") : (row.disease || "—");
-      const key = row.expected + " → " + said;
+      const said = row.status === "not_sure" ? (arabic ? "مش متأكد" : "not sure") : classLabel(row.disease || "—", arabic);
+      const key = classLabel(row.expected, arabic) + " → " + said;
       confusions[key] = (confusions[key] || 0) + 1;
     }
     const top = Object.entries(confusions).sort((a, b) => b[1] - a[1]).slice(0, 5);
