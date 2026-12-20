@@ -169,7 +169,7 @@ export const STRINGS = {
     evidence_unknown_h: "What the data cannot know",
     evidence_unknown_1: "Missing facts are unknown, never safe. If a disease is not in the sourced table, the report says so and sends you to an officer; it does not guess a treatment.",
     evidence_unknown_2: "A district board built from self-selected reports is a signal, not a prevalence map. It shows where to go and look.",
-    evidence_unknown_3: "This is not field accuracy. These are curated close-ups from one dataset; a phone photo in poor light is harder, which is what the photo gate is for.",,
+    evidence_unknown_3: "This is not field accuracy. These are curated close-ups from one dataset; a phone photo in poor light is harder, which is what the photo gate is for.",
     business_h: "Business: who pays, and why",
     business_lead: "Fieldline is free for the farmer. That is a product decision, not a hope: the people who benefit most from an early warning have the least to spend on one.",
     business_who_h: "Who pays",
