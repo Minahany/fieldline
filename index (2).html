@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fieldline — a leaf photo, and a warning for your district</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#home">Fieldline</a>
+  <nav>
+    <a href="#check">Check a leaf</a>
+    <a href="#district">District</a>
+    <a href="#how">How it works</a>
+    <a href="#about">About</a>
+  </nav>
+  <span class="mode-badge" id="modeBadge">Demo mode</span>
+</header>
+
+<main>
+  <section id="home" class="view">
+    <h1>Photograph one leaf. Find out what is wrong, and whether your district should know.</h1>
+    <p class="lead">
+      Fieldline reads the photo, names the likely problem with an honest confidence band, and gives
+      three things you can do without spending much. Reports are counted anonymously, and when
+      three farmers in the same district report the same problem in a week, the district gets a
+      warning marked unconfirmed.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#check">Check a leaf</a>
+      <a class="btn" href="#district">See the district board</a>
+    </div>
+    <div class="cards">
+      <article class="card">
+        <h2>What you get</h2>
+        <ul>
+          <li>The likely disease, or an honest "not sure".</li>
+          <li>A confidence band: high, medium or low. Not a fake percentage.</li>
+          <li>Three low-cost actions, plus what to check with an extension officer.</li>
+        </ul>
+      </article>
+      <article class="card">
+        <h2>What we do not do</h2>
+        <ul>
+          <li>We do not replace an extension officer, and we do not sell you a spray.</li>
+          <li>We do not store your photo. Crop, disease, district and date are all a report keeps.</li>
+          <li>We do not force an answer when the photo is unclear.</li>
+        </ul>
+      </article>
+    </div>
+    <p class="note" id="homeDemoNote"></p>
+  </section>
+
+  <section id="check" class="view" hidden>
+    <h1>Check a leaf</h1>
+    <p class="lead">One leaf, close up, in daylight. Fill the frame; avoid whole-field shots.</p>
+    <form id="checkForm" class="panel">
+      <label class="field">
+        <span>Photo of one leaf (JPEG or PNG, under 4 MB)</span>
+        <input type="file" id="photo" accept="image/jpeg,image/png" capture="environment">
+      </label>
+      <label class="field">
+        <span>District</span>
+        <select id="districtSelect">
+          <option value="">Choose your district</option>
+          <option>Beheira</option>
+          <option>Sharqia</option>
+          <option>Dakahlia</option>
+          <option>Minya</option>
+          <option>Fayoum</option>
+          <option>Sohag</option>
+        </select>
+      </label>
+      <label class="field">
+        <span>Crop (optional, if you know it)</span>
+        <input type="text" id="crop" placeholder="tomato, wheat, maize, grape…">
+      </label>
+      <p class="privacy">Your photo is sent for analysis and not stored. A report keeps only crop, disease, district and date.</p>
+      <button class="btn primary" type="submit" id="analyseBtn">Analyse the photo</button>
+    </form>
+    <div class="panel" id="qualityPanel" hidden>
+      <h2>Before we analyse: retake this photo</h2>
+      <ul id="qualityReasons"></ul>
+      <p class="note">A clear, well-lit close-up gives a safer answer. You can still analyse it if you want.</p>
+      <div class="cta-row">
+        <button class="btn" type="button" id="retakeBtn">Choose another photo</button>
+        <button class="btn primary" type="button" id="forceBtn">Analyse anyway</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="result" class="view" hidden>
+    <h1>Result</h1>
+    <p class="demo-banner" id="demoBanner" hidden></p>
+    <div id="resultBody"></div>
+    <div class="cta-row">
+      <button class="btn primary" id="reportBtn">Add this to my district board</button>
+      <button class="btn" id="shareBtn">Save or share a summary</button>
+      <a class="btn" href="#check">Check another leaf</a>
+    </div>
+    <p class="note" id="shareNote" hidden></p>
+    <p class="note" id="reportNote" hidden></p>
+  </section>
+
+  <section id="district" class="view" hidden>
+    <h1>District board</h1>
+    <p class="lead">
+      An alert appears when three or more reports of the same disease arrive in one district within
+      seven days. Every alert is marked unconfirmed until a person checks it.
+    </p>
+    <p class="sample-badge">Sample data: these reports are made up for the demo, not real farmer reports.</p>
+    <label class="field filter">
+      <span>Show reports from</span>
+      <select id="recency">
+        <option value="7">the last 7 days</option>
+        <option value="14" selected>the last 14 days</option>
+        <option value="30">the last 30 days</option>
+      </select>
+    </label>
+    <h2>District clusters</h2>
+    <p class="note">Three or more reports of the same disease in one district within seven days. Every cluster is unconfirmed.</p>
+    <div id="alertList" class="alert-list"></div>
+    <h2>Single reports</h2>
+    <p class="note">One or two reports. These are not alerts: they are worth a look, nothing more.</p>
+    <div id="singleList" class="single-list"></div>
+    <h2>Reports in the selected period</h2>
+    <table class="table" id="reportTable">
+      <thead><tr><th>District</th><th>Crop</th><th>Disease</th><th>Date</th><th>Status</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </section>
+
+  <section id="how" class="view" hidden>
+    <h1>How it works</h1>
+    <ol class="steps">
+      <li><strong>You take one photo.</strong> The page shrinks it and removes the photo's own metadata before sending.</li>
+      <li><strong>The model names the problem.</strong> It is asked only for the likely disease, a confidence band, and the visual evidence it used.</li>
+      <li><strong>The facts come from a table, not the model.</strong> Host crops, spread risk and the three actions come from a fixed reference list with named public sources.</li>
+      <li><strong>You get a report, or a "not sure".</strong> An unclear photo or a healthy leaf gets a retake-or-ask message instead of a forced diagnosis.</li>
+      <li><strong>Your district counts reports.</strong> Three reports of the same disease in one district within seven days raise an unconfirmed alert.</li>
+    </ol>
+    <h2>What is already out there</h2>
+    <p>
+      Photo diagnosis with treatment advice is not new: Plantix is a free app with a very large
+      user base, and PlantVillage Nuru diagnoses some crops offline for free. District-level early
+      warning from farmer reports is not new either: Plantix sells district-level disease signals to
+      agribusiness, and national programmes in Ethiopia, Rwanda, Kerala, Malawi and India run
+      surveillance systems.
+    </p>
+    <h2>What Fieldline does differently</h2>
+    <ul>
+      <li>The warning is written for the farmer in the district, not sold to a buyer.</li>
+      <li>No account, and almost no data: crop, disease, district, date. No photo, no free text.</li>
+      <li>Disease facts come from named public sources, so the model cannot invent a host crop or a spread speed.</li>
+      <li>It says "not sure" on purpose.</li>
+      <li>An alert needs three separate reports in seven days and stays marked unconfirmed.</li>
+    </ul>
+    <h2>Data and privacy</h2>
+    <ul>
+      <li>The photo is stripped of metadata before analysis and is never stored.</li>
+      <li>A report keeps crop, disease, district and date. Nothing that identifies you.</li>
+      <li>No account, no login, no tracking of who reported what.</li>
+    </ul>
+  </section>
+
+  <section id="about" class="view" hidden>
+    <h1>About Fieldline</h1>
+    <p>
+      Fieldline is a student project entered in the International AI Startup Challenge. It is a
+      working prototype, not a deployed service, and it is honest about that: the diagnosis path is
+      built and tested against a free-tier vision model, and this site runs on labelled demo output
+      until the live path is switched on.
+    </p>
+    <h2>What is built, what is demo</h2>
+    <ul>
+      <li><strong>Built:</strong> the analysis Worker, the photo-metadata stripping, the sourced disease table, the "not sure" path, and the district rule.</li>
+      <li><strong>Demo:</strong> every result and every report on this site is sample data, labelled as such.</li>
+      <li><strong>Not claimed:</strong> field accuracy. A proper accuracy test on labelled leaf photos has not been run yet.</li>
+    </ul>
+    <h2>Sources for the disease facts</h2>
+    <ul id="sourceList"></ul>
+    <p class="note">Built by Mina Hany for IASC 2026.</p>
+  </section>
+</main>
+
+<footer>
+  <span>Fieldline — a prototype for IASC 2026</span>
+  <span id="footerMode">Demo mode: results are sample output, not live analysis.</span>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
