@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220m";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220m";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220n";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220n";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -198,7 +198,7 @@ function renderResult(data) {
     add(t("how_spreads"), (refAr && refAr.spreadNote) || (ar && ar.reference && ar.reference.spread_note) || data.reference.spread_note);
     add(t("source"), data.reference.source);
     general.appendChild(dl);
-  } else if (data.status !== "outside_list") {
+  } else if (data.status === "outside_list") {
     general.appendChild(el("p", "note", t("not_in_table")));
   }
 
