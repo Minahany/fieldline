@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220f";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220f";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261220g";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261220g";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -338,26 +338,42 @@ async function shareSummary() {
   const note = document.getElementById("shareNote");
   note.hidden = false;
   if (!last) { note.textContent = t("share_first"); return; }
-  const disease = last.status === "diagnosis" ? (last.reference ? last.reference.name : last.disease) : "not sure from the photo";
-  const lines = [
+  const arabic = getLang() === "ar";
+  const diseaseRaw = last.status === "diagnosis" ? (last.reference ? last.reference.name : last.disease) : null;
+  const sourceLine = last.reference ? last.reference.source : (arabic ? "مصادر إرشادية عامة" : "public extension sources");
+  const steps = (last.actions || []).map((a, i) => (i + 1) + ". " + a.title + " — " + a.detail);
+  const lines = arabic ? [
+    "فيلدلاين — ملخص فحص ورقة" + (last.demo ? " (نتيجة تجريبية، مش تحليل حقيقي)" : ""),
+    "المحصول: " + (last.crop ? cropList([last.crop], "ar") : "مش محدد"),
+    "الاحتمال الأكبر: " + (diseaseRaw ? diseaseName(diseaseRaw, "ar") : "مش متأكد من الصورة"),
+    "درجة التقدير: " + riskName(last.confidence_band || "low", "ar"),
+    "المركز: " + (last.district ? districtName(last.district, "ar") : "مش محدد"),
+    "التاريخ: " + TODAY,
+    "",
+    "خطوات مقترحة:",
+    ...steps,
+    "",
+    "معلومات عامة من " + sourceLine + "، مش مقروءة من الصورة.",
+    "أي علاج كيميائي لازم يتأكد مع مرشد الإرشاد الزراعي في منطقتك."
+  ] : [
     "Fieldline — leaf check summary" + (last.demo ? " (DEMO OUTPUT, not a live analysis)" : ""),
     "Crop: " + (last.crop || "not given"),
-    "Likely problem: " + disease,
+    "Likely problem: " + (diseaseRaw || "not sure from the photo"),
     "Confidence: " + (last.confidence_band || "low"),
     "District: " + (last.district || "not given"),
     "Date: " + TODAY,
     "",
     "Suggested steps:",
-    ...(last.actions || []).map((a, i) => (i + 1) + ". " + a.title + " — " + a.detail),
+    ...steps,
     "",
-    "General information from " + (last.reference ? last.reference.source : "public extension sources") + ", not read from the photo.",
+    "General information from " + sourceLine + ", not read from the photo.",
     "Any chemical treatment must be confirmed with a local extension officer."
   ];
   const text = lines.join("\n");
   const photo = window.__lastPhoto;
   try {
     if (navigator.share) {
-      const payload = { title: "Fieldline summary", text: text };
+      const payload = { title: arabic ? "ملخص فيلدلاين" : "Fieldline summary", text: text };
       if (photo) {
         const file = new File([photo], "leaf.jpg", { type: photo.type || "image/jpeg" });
         if (navigator.canShare && navigator.canShare({ files: [file] })) payload.files = [file];
