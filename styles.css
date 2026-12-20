@@ -569,3 +569,9 @@ body, .sheet, .nav, .card, .panel { transition: background-color .28s ease, colo
   .btn, .icon-btn, .lang-btn, .card, .panel, .stat, .sheet nav a, .cite, body, .sheet, .nav { transition: none !important; }
   .btn:hover, .icon-btn:hover, .lang-btn:hover { transform: none !important; }
 }
+
+/* no motion at all when the reader asked for none */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0ms !important; scroll-behavior: auto !important; }
+  .reveal-init, .reveal-in { opacity: 1 !important; transform: none !important; }
+}

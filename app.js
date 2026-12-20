@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221f";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221f";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221g";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221g";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -287,7 +287,7 @@ async function renderEvidence() {
   const confusionPanel = document.getElementById("confusionPanel");
   if (!confusionPanel) return;
   try {
-    const res = await fetch("evidence/accuracy-v3.json", { cache: "no-store" });
+    const res = await fetch("evidence/accuracy-heldout.json", { cache: "no-store" });
     if (!res.ok) throw new Error("HTTP " + res.status);
     const data = await res.json();
     evidenceLoaded = true;
@@ -295,8 +295,7 @@ async function renderEvidence() {
     const title = (w) => String(w || "").charAt(0).toUpperCase() + String(w || "").slice(1);
     const confusions = {};
     for (const row of data.rows || []) {
-      if (!row.disease || row.status !== "diagnosis") continue;
-      if (String(row.expected).toLowerCase() === String(row.disease).toLowerCase()) continue;
+      if (String(row.verdict || "") !== "wrong") continue;
       const key = classLabel(row.class, arabic) + " → " + diseaseName(title(row.disease), arabic);
       confusions[key] = (confusions[key] || 0) + 1;
     }
