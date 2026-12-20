@@ -1,19 +1,65 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="en" dir="ltr" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Fieldline — a leaf photo, and a warning for your district</title>
 <meta name="description" content="Photograph one crop leaf. Fieldline names the likely disease, says how sure it is, gives three low-cost actions, and warns a district when three farmers report the same problem in a week.">
+<meta name="theme-color" content="#0e3b2e">
 <link rel="icon" href="favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6l-7-3Z"/><path d="m9 12 2 2 4-4"/></symbol>
+  <symbol id="i-bolt" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8Z"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H19v15H6.5A2.5 2.5 0 0 0 4 20.5Z"/><path d="M4 5.5v15"/></symbol>
+  <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M19.1 4.9l-1.4 1.4M6.3 17.7l-1.4 1.4"/></symbol>
+  <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+  <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4"/><path d="m7 9 5-5 5 5"/><path d="M4 16v2.5A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5V16"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11a7 7 0 1 0-14 0c0 4.8 7 11 7 11Z"/><circle cx="12" cy="10" r="2.4"/></symbol>
+</defs></svg>
+
 <a class="skip" href="#main" data-i18n="skip">Skip to content</a>
-<header class="topbar">
-  <a class="brand" href="#home"><img class="brand-mark" src="logo-dark.svg" alt="" width="26" height="26"><span data-i18n="brand">Fieldline</span></a>
+
+<div class="nav">
+  <div class="shell">
+    <div class="nav-inner">
+      <a class="brand" href="#home" aria-label="Fieldline">
+        <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.6C43 12 53.2 20.6 53.2 31c0 12.4-12.2 20.6-19.8 30.4-1.1 1.5-2.7 1.5-3.7 0C22.1 51.6 10.8 43.4 10.8 31 10.8 20.6 21 12 32 3.6Z" fill="currentColor"/><path d="M32 12c-.7 12-.9 26-.4 44.5" stroke="#d98c12" stroke-width="4.2" stroke-linecap="round" fill="none"/></svg>
+        <span data-i18n="brand">Fieldline</span>
+      </a>
+      <nav class="nav-links" aria-label="Main">
+        <a href="#check" data-i18n="nav_check" data-nav="check">Check a leaf</a>
+        <a href="#district" data-i18n="nav_board" data-nav="district">District board</a>
+        <a href="#evidence" data-i18n="nav_evidence" data-nav="evidence">Evidence</a>
+        <a href="#business" data-i18n="nav_business" data-nav="business">Business</a>
+        <a href="#about" data-i18n="nav_about" data-nav="about">About</a>
+      </nav>
+      <div class="nav-tools">
+        <span class="live-badge" id="modeBadge"><i class="dot"></i><span id="modeBadgeText" data-i18n="mode_live">Live analysis</span></span>
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="Theme" data-i18n-aria="theme_toggle">
+          <svg id="themeIcon"><use href="#i-moon"></use></svg>
+        </button>
+        <button class="lang-btn" id="langToggle" type="button" data-i18n="other">العربية</button>
+        <a class="btn primary small nav-cta" href="#check" data-i18n="nav_check">Check a leaf</a>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Menu"><svg><use href="#i-menu"></use></svg></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true">
+  <div class="sheet-top">
+    <span class="brand" style="font-size:18px;font-weight:800"><svg viewBox="0 0 64 64" width="26" height="26" aria-hidden="true"><path d="M32 3.6C43 12 53.2 20.6 53.2 31c0 12.4-12.2 20.6-19.8 30.4-1.1 1.5-2.7 1.5-3.7 0C22.1 51.6 10.8 43.4 10.8 31 10.8 20.6 21 12 32 3.6Z" fill="currentColor"/><path d="M32 12c-.7 12-.9 26-.4 44.5" stroke="#d98c12" stroke-width="4.2" stroke-linecap="round" fill="none"/></svg><span data-i18n="brand">Fieldline</span></span>
+    <button class="icon-btn" id="sheetClose" type="button" aria-label="Close"><svg><use href="#i-close"></use></svg></button>
+  </div>
   <nav aria-label="Main">
     <a href="#check" data-i18n="nav_check">Check a leaf</a>
     <a href="#district" data-i18n="nav_board">District board</a>
@@ -22,240 +68,450 @@
     <a href="#how" data-i18n="nav_how">How it works</a>
     <a href="#about" data-i18n="nav_about">About</a>
   </nav>
-  <span class="mode-badge" id="modeBadge" data-i18n="mode_demo">Demo mode</span>
-  <button class="lang-toggle" type="button" id="langToggle" data-i18n="other">العربية</button>
-</header>
+  <div class="sheet-foot">
+    <button class="lang-btn" id="langToggle2" type="button" data-i18n="other">العربية</button>
+  </div>
+</div>
 
 <main id="main">
+  <!-- ============ home ============ -->
   <section id="home" class="view">
-    <h1 data-i18n="home_h1">Photograph one leaf. Find out what is wrong, and whether your district should know.</h1>
-    <p class="lead" data-i18n="home_lead">Fieldline reads the photo, names the likely problem and says how sure it is, then gives three things you can do without spending much.</p>
-    <div class="cta-row">
-      <a class="btn primary" href="#check" data-i18n="home_cta_check">Check a leaf</a>
-      <button class="btn" type="button" id="sampleBtn" data-i18n="home_cta_sample">See a sample report</button>
-      <a class="btn" href="#district" data-i18n="home_cta_board">District board</a>
-    </div>
-    <div class="cards">
-      <article class="card">
-        <h2 data-i18n="home_get_h">What you get</h2>
-        <ul>
-          <li data-i18n="home_get_1">The likely problem, or an honest "not sure".</li>
-          <li data-i18n="home_get_2">An estimate you can act on: high, medium or low.</li>
-          <li data-i18n="home_get_3">Three low-cost actions, plus what to check with an extension officer.</li>
-        </ul>
-      </article>
-      <article class="card">
-        <h2 data-i18n="home_not_h">What we do not do</h2>
-        <ul>
-          <li data-i18n="home_not_1">We do not replace an extension officer, and we do not sell you a spray.</li>
-          <li data-i18n="home_not_2">We do not store your photo. Crop, disease, district and date are all a report keeps.</li>
-          <li data-i18n="home_not_3">We do not force an answer when the photo is unclear.</li>
-        </ul>
-      </article>
-    </div>
-    <p class="note" id="homeDemoNote"></p>
+    <div class="shell">
+      <div class="hero">
+        <div>
+          <p class="eyebrow" data-i18n="hero_eyebrow">IASC 2026 · crop disease</p>
+          <h1 data-i18n="home_h1">Photograph one leaf. Find out what is wrong, and whether your district should know.</h1>
+          <p class="lead" data-i18n="home_lead">Fieldline reads the photo, names the likely problem and says how sure it is, then gives three things you can do without spending much. Reports are counted anonymously, and when three farmers in the same district report the same problem in a week, the district gets a warning marked unconfirmed.</p>
+          <div class="hero-cta">
+            <a class="btn primary" href="#check" data-i18n="home_cta_check">Check a leaf</a>
+            <button class="btn" type="button" id="sampleBtn" data-i18n="home_cta_sample">See a sample report</button>
+          </div>
+          <ul class="hero-proof">
+            <li><svg><use href="#i-bolt"></use></svg><span data-i18n="proof_1">Live model, not a mock</span></li>
+            <li><svg><use href="#i-shield"></use></svg><span data-i18n="proof_2">Photo never stored</span></li>
+            <li><svg><use href="#i-book"></use></svg><span data-i18n="proof_3">Facts from a sourced table</span></li>
+          </ul>
+        </div>
+        <div class="specimen">
+          <span class="stamp" data-i18n="specimen_stamp">Sample report</span>
+          <div class="specimen-head">
+            <span class="tag" data-i18n="specimen_tag">What a report looks like</span>
+            <span class="note" data-i18n="specimen_date">Tomato · 20 Dec</span>
+          </div>
+          <div class="specimen-shot">
+            <img src="assets/img/leaf-late-blight.jpg" alt="A tomato leaf with late blight lesions" width="256" height="232">
+            <div class="brackets"><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="specimen-body">
+            <h3 data-i18n="specimen_disease">Late blight</h3>
+            <p class="sub" data-i18n="specimen_sub">Named by the model · confidence medium</p>
+            <div class="band"><span></span><span class="on"></span><span></span></div>
+            <p class="band-label" data-i18n="specimen_band">Medium: ask an officer before spraying</p>
+            <div class="specimen-actions">
+              <div><b>1</b><span data-i18n="specimen_a1">Remove infected leaves</span></div>
+              <div><b>2</b><span data-i18n="specimen_a2">Keep the canopy dry</span></div>
+              <div><b>3</b><span data-i18n="specimen_a3">Ask about a spray</span></div>
+            </div>
+          </div>
+          <div class="specimen-foot">
+            <span class="note" data-i18n="specimen_note">Stored photo, real model output</span>
+            <a class="cite" href="#check" data-i18n="specimen_cta">Try your own</a>
+          </div>
+        </div>
+      </div>
 
-    <h2 class="section-title" data-i18n="problem_h">The problem, in numbers</h2>
-    <p class="note" data-i18n="problem_lead">Every figure below is a published figure from the named source, not our estimate.</p>
-    <ul class="sourced">
-      <li><span data-i18n="problem_1">Crop pests and diseases destroy between 20% and 40% of global crop production every year (FAO).</span>
-        <a class="cite" href="https://www.fao.org/newsroom/detail/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/en" target="_blank" rel="noopener">FAO — plant pests and diseases</a></li>
-      <li><span data-i18n="problem_2">Plant pests and diseases cost the global economy around US$220 billion a year (FAO/IPPC).</span>
-        <a class="cite" href="https://www.ippc.int/en/news/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/" target="_blank" rel="noopener">IPPC / FAO, 2021</a></li>
-      <li><span data-i18n="problem_3">Smallholder farmers grow roughly a third of the world's food, and in Egypt most holdings are under one hectare (FAO).</span>
-        <a class="cite" href="https://www.fao.org/family-farming/detail/en/c/1621175/" target="_blank" rel="noopener">FAO — smallholder family farms</a></li>
-    </ul>
-    <p class="note" data-i18n="problem_note">Sources are listed under each figure and on the About page.</p>
-  </section>
+      <div class="section">
+        <div class="section-head">
+          <h2 data-i18n="home_promise_h">What a report gives you, and what it refuses to do</h2>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <h3 data-i18n="home_get_h">What you get</h3>
+            <ul>
+              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_1">The likely problem, or an honest "not sure".</span></li>
+              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_2">An estimate you can act on: high, medium or low, measured against real photos. No made-up percentage.</span></li>
+              <li><svg class="yes"><use href="#i-check"></use></svg><span data-i18n="home_get_3">Three low-cost actions, plus what to check with an extension officer.</span></li>
+            </ul>
+          </article>
+          <article class="card">
+            <h3 data-i18n="home_not_h">What we do not do</h3>
+            <ul>
+              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_1">We do not replace an extension officer, and we do not sell you a spray.</span></li>
+              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_2">We do not store your photo. Crop, disease, district and date are all a report keeps.</span></li>
+              <li><svg class="no"><use href="#i-x"></use></svg><span data-i18n="home_not_3">We do not force an answer when the photo is unclear, and we do not give a treatment for a disease we have no sourced facts for.</span></li>
+            </ul>
+          </article>
+        </div>
+        <p class="note" id="homeDemoNote" style="margin-top:16px"></p>
+      </div>
 
-  <section id="check" class="view" hidden>
-    <h1 data-i18n="check_h">Check a leaf</h1>
-    <p class="lead" data-i18n="check_lead">One leaf, close up, in daylight. Fill the frame; avoid whole-field shots.</p>
-    <form id="checkForm" class="panel">
-      <label class="field">
-        <span data-i18n="check_photo">Photo of one leaf (JPEG or PNG, under 4 MB)</span>
-        <input type="file" id="photo" accept="image/jpeg,image/png" capture="environment">
-      </label>
-      <label class="field">
-        <span data-i18n="check_district">District</span>
-        <select id="districtSelect">
-          <option value="" data-i18n="check_district_choose">Choose your district</option>
-          <option value="Beheira">Beheira</option>
-          <option value="Sharqia">Sharqia</option>
-          <option value="Dakahlia">Dakahlia</option>
-          <option value="Minya">Minya</option>
-          <option value="Fayoum">Fayoum</option>
-          <option value="Sohag">Sohag</option>
-        </select>
-      </label>
-      <label class="field">
-        <span data-i18n="check_crop">Crop (optional, if you know it)</span>
-        <input type="text" id="crop" data-i18n-placeholder="check_crop_ph" placeholder="tomato, wheat, maize, grape…">
-      </label>
-      <p class="privacy" data-i18n="check_privacy">Your photo is sent for analysis and not stored.</p>
-      <button class="btn primary" type="submit" id="analyseBtn" data-i18n="check_btn">Analyse</button>
-      <button class="btn" type="button" id="sampleBtn2" data-i18n="check_sample_btn">See a sample report instead</button>
-    </form>
-    <div class="panel" id="qualityPanel" hidden>
-      <h2 data-i18n="quality_h">Before we analyse: retake this photo</h2>
-      <ul id="qualityReasons"></ul>
-      <p class="note" data-i18n="quality_note">A clear, well-lit close-up gives a safer answer.</p>
-      <div class="cta-row">
-        <button class="btn" type="button" id="retakeBtn" data-i18n="quality_retake">Retake</button>
-        <button class="btn primary" type="button" id="forceBtn" data-i18n="quality_use">Use photo</button>
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="problem_h">The problem, in numbers</h2>
+            <p style="margin-top:10px" data-i18n="problem_lead">Every figure below is a published figure from the named source, not our estimate.</p>
+          </div>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <b>20–40%</b>
+            <p data-i18n="problem_1">Crop pests and diseases destroy between 20% and 40% of global crop production every year (FAO).</p>
+            <a class="cite" href="https://www.fao.org/newsroom/detail/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/en" target="_blank" rel="noopener">FAO — plant pests and diseases</a>
+          </div>
+          <div class="stat">
+            <b>US$220bn</b>
+            <p data-i18n="problem_2">Plant pests and diseases cost the global economy around US$220 billion a year (FAO/IPPC).</p>
+            <a class="cite" href="https://www.ippc.int/en/news/new-standards-to-curb-plant-pests-and-diseases-that-cost-the-global-economy-us-220-billion-per-year/" target="_blank" rel="noopener">IPPC / FAO, 2021</a>
+          </div>
+          <div class="stat">
+            <b>⅓</b>
+            <p data-i18n="problem_3">Smallholder farmers grow roughly a third of the world's food, and in Egypt most holdings are under one hectare (FAO).</p>
+            <a class="cite" href="https://www.fao.org/family-farming/detail/en/c/1621175/" target="_blank" rel="noopener">FAO — smallholder family farms</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="rule_h">When a district should know</h2>
+            <p style="margin-top:10px" data-i18n="rule_lead">One report is a data point. Three of the same problem in a week is a signal worth acting on.</p>
+          </div>
+          <a class="btn" href="#district" data-i18n="home_cta_board">District board</a>
+        </div>
+        <div class="rule">
+          <span class="rule-chip"><svg style="width:15px;height:15px"><use href="#i-pin"></use></svg><span data-i18n="rule_1">Report 1 · Beheira</span></span>
+          <span class="rule-chip"><svg style="width:15px;height:15px"><use href="#i-pin"></use></svg><span data-i18n="rule_2">Report 2 · Beheira</span></span>
+          <span class="rule-chip"><svg style="width:15px;height:15px"><use href="#i-pin"></use></svg><span data-i18n="rule_3">Report 3 · Beheira</span></span>
+          <span class="rule-arrow" aria-hidden="true">→</span>
+          <span class="rule-chip alert"><span data-i18n="rule_4">Unconfirmed cluster · late blight</span></span>
+        </div>
+        <p class="note" style="margin-top:14px" data-i18n="rule_note">Same disease, same district, seven days. Every alert stays marked unconfirmed until a person checks it.</p>
+      </div>
+
+      <div class="section">
+        <div class="band-cta">
+          <div>
+            <h2 data-i18n="cta_h">One leaf, one photo, one honest answer.</h2>
+            <p data-i18n="cta_p">No account, no name, no stored photo. Works on a phone in the field.</p>
+          </div>
+          <a class="btn" href="#check" data-i18n="home_cta_check">Check a leaf</a>
+        </div>
       </div>
     </div>
   </section>
 
+  <!-- ============ check ============ -->
+  <section id="check" class="view" hidden>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="check_eyebrow">Check a leaf</p>
+        <h1 data-i18n="check_h">Check a leaf</h1>
+        <p class="lead" data-i18n="check_lead">One leaf, close up, in daylight. Fill the frame; avoid whole-field shots.</p>
+      </div>
+      <div class="form-grid">
+        <form id="checkForm" class="panel">
+          <label class="dropzone" id="dropzone" for="photo">
+            <svg><use href="#i-upload"></use></svg>
+            <strong data-i18n="check_photo">Photo of one leaf (JPEG or PNG, under 4 MB)</strong>
+            <span data-i18n="dropzone_hint">Tap to take a photo or choose one from the phone</span>
+            <input type="file" id="photo" accept="image/jpeg,image/png" capture="environment">
+          </label>
+          <div style="margin-top:20px">
+            <label class="field">
+              <span data-i18n="check_district">District</span>
+              <select id="districtSelect">
+                <option value="" data-i18n="check_district_choose">Choose your district</option>
+                <option value="Beheira">Beheira</option>
+                <option value="Sharqia">Sharqia</option>
+                <option value="Dakahlia">Dakahlia</option>
+                <option value="Minya">Minya</option>
+                <option value="Fayoum">Fayoum</option>
+                <option value="Sohag">Sohag</option>
+              </select>
+            </label>
+            <label class="field">
+              <span data-i18n="check_crop">Crop (optional, if you know it)</span>
+              <input type="text" id="crop" data-i18n-placeholder="check_crop_ph" placeholder="tomato, wheat, maize, grape…">
+            </label>
+          </div>
+          <p class="privacy"><svg><use href="#i-shield"></use></svg><span data-i18n="check_privacy">Your photo is sent for analysis and not stored.</span></p>
+          <div class="form-actions">
+            <button class="btn primary" type="submit" id="analyseBtn" data-i18n="check_btn">Analyse</button>
+            <button class="btn" type="button" id="sampleBtn2" data-i18n="check_sample_btn">See a sample report instead</button>
+          </div>
+        </form>
+        <aside class="panel">
+          <h3 style="font-size:17px;margin-bottom:14px" data-i18n="tips_h">A photo the model can actually read</h3>
+          <ul class="plain">
+            <li data-i18n="tips_1">One leaf fills the frame, not the whole row.</li>
+            <li data-i18n="tips_2">Daylight, no flash, no shadow across the spots.</li>
+            <li data-i18n="tips_3">If it is blurred, the page asks for a retake before sending.</li>
+          </ul>
+        </aside>
+      </div>
+      <div class="panel quality" id="qualityPanel" hidden style="margin-top:18px">
+        <h2 data-i18n="quality_h">Before we analyse: retake this photo</h2>
+        <ul id="qualityReasons"></ul>
+        <p class="note" data-i18n="quality_note">A clear, well-lit close-up gives a safer answer.</p>
+        <div class="form-actions" style="margin-top:14px">
+          <button class="btn" type="button" id="retakeBtn" data-i18n="quality_retake">Retake</button>
+          <button class="btn primary" type="button" id="forceBtn" data-i18n="quality_use">Use photo</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ result ============ -->
   <section id="result" class="view" hidden>
-    <h1 data-i18n="result_h">Result</h1>
-    <p class="demo-banner" id="demoBanner" role="status" hidden></p>
-    <div id="resultBody" aria-live="polite"></div>
-    <div class="cta-row">
-      <button class="btn primary" id="reportBtn" data-i18n="result_report_btn">Add to board</button>
-      <button class="btn" id="shareBtn" data-i18n="result_share_btn">Share summary</button>
-      <a class="btn" href="#check" data-i18n="result_again">Check another</a>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="result_eyebrow">Report</p>
+        <h1 data-i18n="result_h">Result</h1>
+      </div>
+      <p class="demo-banner" id="demoBanner" role="status" hidden></p>
+      <div id="resultBody" aria-live="polite"></div>
+      <div class="form-actions" style="margin-top:22px">
+        <button class="btn primary" id="reportBtn" data-i18n="result_report_btn">Add to board</button>
+        <button class="btn" id="shareBtn" data-i18n="result_share_btn">Share summary</button>
+        <a class="btn" href="#check" data-i18n="result_again">Check another</a>
+      </div>
+      <p class="note" id="shareNote" hidden style="margin-top:12px"></p>
+      <p class="note" id="reportNote" hidden style="margin-top:12px"></p>
     </div>
-    <p class="note" id="shareNote" hidden></p>
-    <p class="note" id="reportNote" hidden></p>
   </section>
 
+  <!-- ============ district ============ -->
   <section id="district" class="view" hidden>
-    <h1 data-i18n="board_h">District board</h1>
-    <p class="lead" data-i18n="board_lead">An alert appears when three or more reports of the same disease arrive in one district within seven days.</p>
-    <p class="sample-badge" data-i18n="board_sample">Sample data: these reports are made up for the demo.</p>
-    <label class="field filter">
-      <span data-i18n="board_filter">Show reports from</span>
-      <select id="recency">
-        <option value="7" data-i18n="board_7">the last 7 days</option>
-        <option value="14" selected data-i18n="board_14">the last 14 days</option>
-        <option value="30" data-i18n="board_30">the last 30 days</option>
-      </select>
-    </label>
-    <h2 data-i18n="board_clusters">District clusters</h2>
-    <p class="note" data-i18n="board_clusters_note">Three or more reports of the same disease in one district within seven days.</p>
-    <div id="alertList" class="alert-list"></div>
-    <h2 data-i18n="board_singles">Single reports</h2>
-    <p class="note" data-i18n="board_singles_note">One or two reports. These are not alerts.</p>
-    <div id="singleList" class="single-list"></div>
-    <h2 data-i18n="board_table_h">Reports in the selected period</h2>
-    <div class="table-wrap">
-      <table class="table" id="reportTable">
-        <thead><tr>
-          <th data-i18n="th_district">District</th><th data-i18n="th_crop">Crop</th><th data-i18n="th_disease">Disease</th><th data-i18n="th_date">Date</th><th data-i18n="th_status">Status</th>
-        </tr></thead>
-        <tbody></tbody>
-      </table>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="board_eyebrow">District board</p>
+        <h1 data-i18n="board_h">District board</h1>
+        <p class="lead" data-i18n="board_lead">An alert appears when three or more reports of the same disease arrive in one district within seven days.</p>
+      </div>
+      <div class="toolbar">
+        <p class="sample-badge" data-i18n="board_sample">Sample data: these reports are made up for the demo.</p>
+        <div class="segmented">
+          <select id="recency" aria-label="Period">
+            <option value="7" data-i18n="board_7">the last 7 days</option>
+            <option value="14" selected data-i18n="board_14">the last 14 days</option>
+            <option value="30" data-i18n="board_30">the last 30 days</option>
+          </select>
+        </div>
+      </div>
+      <h2 style="font-size:22px;margin-bottom:6px" data-i18n="board_clusters">District clusters</h2>
+      <p class="note" style="margin-bottom:16px" data-i18n="board_clusters_note">Three or more reports of the same disease in one district within seven days.</p>
+      <div id="alertList" class="alert-list"></div>
+
+      <h2 style="font-size:22px;margin:34px 0 6px" data-i18n="board_singles">Single reports</h2>
+      <p class="note" style="margin-bottom:16px" data-i18n="board_singles_note">One or two reports. These are not alerts.</p>
+      <div id="singleList" class="single-list"></div>
+
+      <h2 style="font-size:22px;margin:34px 0 16px" data-i18n="board_table_h">Reports in the selected period</h2>
+      <div class="table-wrap">
+        <table class="table" id="reportTable">
+          <thead><tr>
+            <th data-i18n="th_district">District</th><th data-i18n="th_crop">Crop</th><th data-i18n="th_disease">Disease</th><th data-i18n="th_date">Date</th><th data-i18n="th_status">Status</th>
+          </tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
     </div>
   </section>
 
+  <!-- ============ evidence ============ -->
   <section id="evidence" class="view" hidden>
-    <h1 data-i18n="evidence_h">Evidence: what we measured, and where it fails</h1>
-    <p class="lead" data-i18n="evidence_lead">One number, computed by a script in the repository from photos it was never tuned on.</p>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="evidence_eyebrow">Evidence</p>
+        <h1 data-i18n="evidence_h">Evidence: what we measured, and where it fails</h1>
+        <p class="lead" data-i18n="evidence_lead">One number, computed by a script in the repository from photos it was never tuned on.</p>
+      </div>
 
-    <h2 data-i18n="evidence_method_h">How the measurement was made</h2>
-    <ul class="plain">
-      <li data-i18n="evidence_method_1">48 public leaf photos from the PlantVillage dataset, six per class.</li>
-      <li data-i18n="evidence_method_2">The script reads the prompt and schema straight out of worker.js.</li>
-      <li data-i18n="evidence_method_3">The bar was written down before the run.</li>
-    </ul>
+      <div class="panel" style="margin-bottom:18px">
+        <p id="evidenceVerdict" class="verdict" data-i18n="loading_evidence">Loading the measured results…</p>
+        <h2 style="font-size:20px;margin:22px 0 12px" data-i18n="evidence_result_h">The result</h2>
+        <div class="table-wrap" style="border:0">
+          <table class="table" id="evidenceTable">
+            <thead><tr><th data-i18n="evidence_table_h">Per class</th><th>n</th><th data-i18n="th_status">Status</th></tr></thead>
+            <tbody></tbody>
+          </table>
+        </div>
+        <p class="note" id="evidenceRepro" style="margin-top:14px" data-i18n="evidence_repro">Re-run it with your own key.</p>
+      </div>
 
-    <h2 data-i18n="evidence_result_h">The result</h2>
-    <div class="panel">
-      <p id="evidenceVerdict" class="verdict" data-i18n="loading_evidence">Loading the measured results…</p>
-      <table class="table" id="evidenceTable">
-        <thead><tr><th data-i18n="evidence_table_h">Per class</th><th>n</th><th data-i18n="th_status">Status</th></tr></thead>
-        <tbody></tbody>
-      </table>
-      <p class="note" id="evidenceRepro" data-i18n="evidence_repro">Re-run it with your own key.</p>
+      <div class="grid-2" style="margin-bottom:18px">
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:6px" data-i18n="evidence_band_h">Does the confidence band mean anything?</h2>
+          <p class="note" style="margin-bottom:12px" data-i18n="evidence_band_lead">This is the part that matters for a farmer.</p>
+          <div id="bandPanel"></div>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:6px" data-i18n="evidence_confusion_h">What it confuses with what</h2>
+          <p class="note" style="margin-bottom:12px" data-i18n="evidence_confusion_lead">Every miss in the run, grouped by what the photo was and what the model said instead. Counted in the browser from the same results file.</p>
+          <div id="confusionPanel"></div>
+        </div>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:14px" data-i18n="evidence_method_h">How the measurement was made</h2>
+          <ul class="plain">
+            <li data-i18n="evidence_method_1">48 public leaf photos from the PlantVillage dataset, six per class.</li>
+            <li data-i18n="evidence_method_2">The script reads the prompt and schema straight out of worker.js.</li>
+            <li data-i18n="evidence_method_3">The bar was written down before the run.</li>
+          </ul>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:14px" data-i18n="evidence_fail_h">What it still gets wrong</h2>
+          <ul class="plain">
+            <li data-i18n="evidence_fail_1">Septoria leaf spot: 0 of 6.</li>
+            <li data-i18n="evidence_fail_2">Early blight: 4 of 12.</li>
+            <li data-i18n="evidence_fail_3">One healthy tomato leaf was called late blight.</li>
+            <li data-i18n="evidence_fail_4">Three of the nine diseases are not measured here.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:20px;margin-bottom:14px" data-i18n="evidence_unknown_h">What the data cannot know</h2>
+        <ul class="plain">
+          <li data-i18n="evidence_unknown_1">Missing facts are unknown, never safe.</li>
+          <li data-i18n="evidence_unknown_2">A district board built from self-selected reports is a signal, not a prevalence map.</li>
+          <li data-i18n="evidence_unknown_3">This is not field accuracy.</li>
+        </ul>
+      </div>
     </div>
-
-    <h2 data-i18n="evidence_band_h">Does the confidence band mean anything?</h2>
-    <p data-i18n="evidence_band_lead">This is the part that matters for a farmer.</p>
-    <div class="panel" id="bandPanel"></div>
-
-    <h2 data-i18n="evidence_confusion_h">What it confuses with what</h2>
-    <p class="note" data-i18n="evidence_confusion_lead">Every miss in the run, grouped by what the photo was and what the model said instead. Counted in the browser from the same results file.</p>
-    <div class="panel" id="confusionPanel"></div>
-
-    <h2 data-i18n="evidence_fail_h">What it still gets wrong</h2>
-    <ul class="plain">
-      <li data-i18n="evidence_fail_1">Septoria leaf spot: 0 of 6.</li>
-      <li data-i18n="evidence_fail_2">Early blight: 4 of 12.</li>
-      <li data-i18n="evidence_fail_3">One healthy tomato leaf was called late blight.</li>
-      <li data-i18n="evidence_fail_4">Three of the nine diseases are not measured here.</li>
-    </ul>
-
-    <h2 data-i18n="evidence_unknown_h">What the data cannot know</h2>
-    <ul class="plain">
-      <li data-i18n="evidence_unknown_1">Missing facts are unknown, never safe.</li>
-      <li data-i18n="evidence_unknown_2">A district board built from self-selected reports is a signal, not a prevalence map.</li>
-      <li data-i18n="evidence_unknown_3">This is not field accuracy.</li>
-    </ul>
   </section>
 
+  <!-- ============ business ============ -->
   <section id="business" class="view" hidden>
-    <h1 data-i18n="business_h">Business: who pays, and why</h1>
-    <p class="lead" data-i18n="business_lead">Fieldline is free for the farmer.</p>
-    <h2 data-i18n="business_who_h">Who pays</h2>
-    <ul class="plain">
-      <li data-i18n="business_who_1">Agri-input dealers and cooperatives pay for a district feed.</li>
-      <li data-i18n="business_who_2">Extension programmes and NGOs pay per district for a dashboard.</li>
-      <li data-i18n="business_who_3">The farmer pays nothing.</li>
-    </ul>
-    <h2 data-i18n="business_model_h">The model</h2>
-    <ul class="plain">
-      <li data-i18n="business_model_1">Free diagnosis and free district alerts for farmers, forever.</li>
-      <li data-i18n="business_model_2">Paid district subscription for dealers, cooperatives and programmes.</li>
-      <li data-i18n="business_model_3">No sale of individual farmer data, ever.</li>
-    </ul>
-    <h2 data-i18n="business_path_h">The path</h2>
-    <ul class="plain">
-      <li data-i18n="business_path_1">Now: one governorate in Egypt, one crop.</li>
-      <li data-i18n="business_path_2">Next: three governorates and two crops.</li>
-      <li data-i18n="business_path_3">Then: licence the district feed to a dealer network.</li>
-    </ul>
-    <h2 data-i18n="business_risk_h">What would kill it</h2>
-    <ul class="plain">
-      <li data-i18n="business_risk_1">If the model cannot get the confusable tomato diseases above half.</li>
-      <li data-i18n="business_risk_2">If no dealer will pay for a district feed in the first governorate.</li>
-    </ul>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="business_eyebrow">Business</p>
+        <h1 data-i18n="business_h">Business: who pays, and why</h1>
+        <p class="lead" data-i18n="business_lead">Fieldline is free for the farmer.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card">
+          <h3 data-i18n="business_who_h">Who pays</h3>
+          <ul>
+            <li data-i18n="business_who_1">Agri-input dealers and cooperatives pay for a district feed.</li>
+            <li data-i18n="business_who_2">Extension programmes and NGOs pay per district for a dashboard.</li>
+            <li data-i18n="business_who_3">The farmer pays nothing.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="business_model_h">The model</h3>
+          <ul>
+            <li data-i18n="business_model_1">Free diagnosis and free district alerts for farmers, forever.</li>
+            <li data-i18n="business_model_2">Paid district subscription for dealers, cooperatives and programmes.</li>
+            <li data-i18n="business_model_3">No sale of individual farmer data, ever.</li>
+          </ul>
+        </article>
+        <article class="card">
+          <h3 data-i18n="business_path_h">The path</h3>
+          <ul>
+            <li data-i18n="business_path_1">Now: one governorate in Egypt, one crop.</li>
+            <li data-i18n="business_path_2">Next: three governorates and two crops.</li>
+            <li data-i18n="business_path_3">Then: licence the district feed to a dealer network.</li>
+          </ul>
+        </article>
+      </div>
+      <div class="panel" style="margin-top:18px;border-color:color-mix(in srgb, var(--danger) 30%, var(--line))">
+        <h2 style="font-size:20px;margin-bottom:14px" data-i18n="business_risk_h">What would kill it</h2>
+        <ul class="plain">
+          <li data-i18n="business_risk_1">If the model cannot get the confusable tomato diseases above half.</li>
+          <li data-i18n="business_risk_2">If no dealer will pay for a district feed in the first governorate.</li>
+        </ul>
+      </div>
+    </div>
   </section>
 
+  <!-- ============ how ============ -->
   <section id="how" class="view" hidden>
-    <h1 data-i18n="how_h">How it works</h1>
-    <ol class="steps">
-      <li><strong data-i18n="how_step1_h">1. The photo is cleaned before it leaves the phone</strong><span data-i18n="how_step1">The page shrinks the photo and the Worker strips EXIF.</span></li>
-      <li><strong data-i18n="how_step2_h">2. A constrained vision model names the problem</strong><span data-i18n="how_step2">The model is given a fixed list of nine diseases.</span></li>
-      <li><strong data-i18n="how_step3_h">3. The facts come from a sourced table, not the model</strong><span data-i18n="how_step3">Host crops, spread risk and actions come from a reference table.</span></li>
-      <li><strong data-i18n="how_step4_h">4. The report says when it does not know</strong><span data-i18n="how_step4">An unclear photo gets a retake-or-ask message.</span></li>
-      <li><strong data-i18n="how_step5_h">5. Reports become a district signal</strong><span data-i18n="how_step5">Three reports in one district in seven days raise an unconfirmed cluster.</span></li>
-    </ol>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="how_eyebrow">How it works</p>
+        <h1 data-i18n="how_h">How it works</h1>
+      </div>
+      <ol class="steps">
+        <li><span class="num">01</span><div><strong data-i18n="how_step1_h">1. The photo is cleaned before it leaves the phone</strong><span data-i18n="how_step1">The page shrinks the photo and the Worker strips EXIF.</span></div></li>
+        <li><span class="num">02</span><div><strong data-i18n="how_step2_h">2. A constrained vision model names the problem</strong><span data-i18n="how_step2">The model is given a fixed list of nine diseases.</span></div></li>
+        <li><span class="num">03</span><div><strong data-i18n="how_step3_h">3. The facts come from a sourced table, not the model</strong><span data-i18n="how_step3">Host crops, spread risk and actions come from a reference table.</span></div></li>
+        <li><span class="num">04</span><div><strong data-i18n="how_step4_h">4. The report says when it does not know</strong><span data-i18n="how_step4">An unclear photo gets a retake-or-ask message.</span></div></li>
+        <li><span class="num">05</span><div><strong data-i18n="how_step5_h">5. Reports become a district signal</strong><span data-i18n="how_step5">Three reports in one district in seven days raise an unconfirmed cluster.</span></div></li>
+      </ol>
+    </div>
   </section>
 
+  <!-- ============ about ============ -->
   <section id="about" class="view" hidden>
-    <h1 data-i18n="about_h">About Fieldline</h1>
-    <p class="about-mark"><img src="logo-dark.svg" alt="" width="56" height="56"><span data-i18n="brand">Fieldline</span></p>
-    <h2 data-i18n="about_who_h">Who built it, and why</h2>
-    <p data-i18n="about_who">Fieldline is built by Mina Hany.</p>
-    <h2 data-i18n="about_state_h">What is built, what is demo</h2>
-    <ul class="plain">
-      <li data-i18n="about_state_1">Built: the analysis Worker.</li>
-      <li data-i18n="about_state_2">Demo: every result and report is sample data.</li>
-      <li data-i18n="about_state_3">Not claimed: field accuracy.</li>
-    </ul>
-    <h2 data-i18n="about_ai_h">How AI was used</h2>
-    <p data-i18n="about_ai">Built by Mina Hany, with AI assistance.</p>
-    <h2 data-i18n="about_sources_h">Sources for the disease facts</h2>
-    <ul id="sourceList"></ul>
-    <p class="note" data-i18n="footer">Fieldline — a prototype for IASC 2026</p>
+    <div class="shell">
+      <div class="page-head">
+        <p class="eyebrow" data-i18n="about_eyebrow">About</p>
+        <h1 data-i18n="about_h">About Fieldline</h1>
+      </div>
+      <div class="grid-2">
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:12px" data-i18n="about_who_h">Who built it, and why</h2>
+          <p style="color:var(--muted);font-size:15px" data-i18n="about_who">Fieldline is built by Mina Hany.</p>
+          <h2 style="font-size:20px;margin:24px 0 12px" data-i18n="about_ai_h">How AI was used</h2>
+          <p style="color:var(--muted);font-size:15px" data-i18n="about_ai">Built by Mina Hany, with AI assistance.</p>
+        </div>
+        <div class="panel">
+          <h2 style="font-size:20px;margin-bottom:12px" data-i18n="about_state_h">What is built, what is demo</h2>
+          <ul class="plain">
+            <li data-i18n="about_state_1">Built: the analysis Worker.</li>
+            <li data-i18n="about_state_2">Demo: every result and report is sample data.</li>
+            <li data-i18n="about_state_3">Not claimed: field accuracy.</li>
+          </ul>
+        </div>
+      </div>
+      <div class="panel" style="margin-top:18px">
+        <h2 style="font-size:20px;margin-bottom:14px" data-i18n="about_sources_h">Sources for the disease facts</h2>
+        <ul id="sourceList" class="plain"></ul>
+      </div>
+    </div>
   </section>
 </main>
 
 <footer>
-  <span data-i18n="footer">Fieldline — a prototype for IASC 2026</span>
-  <span id="footerMode"></span>
+  <div class="shell">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <div class="lock">
+          <svg viewBox="0 0 64 64" aria-hidden="true"><path d="M32 3.6C43 12 53.2 20.6 53.2 31c0 12.4-12.2 20.6-19.8 30.4-1.1 1.5-2.7 1.5-3.7 0C22.1 51.6 10.8 43.4 10.8 31 10.8 20.6 21 12 32 3.6Z" fill="currentColor"/><path d="M32 12c-.7 12-.9 26-.4 44.5" stroke="#d98c12" stroke-width="4.2" stroke-linecap="round" fill="none"/></svg>
+          <span data-i18n="brand">Fieldline</span>
+        </div>
+        <p data-i18n="footer">Fieldline — a prototype for IASC 2026</p>
+        <span class="note" id="footerMode"></span>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_product">Product</h4>
+        <a href="#check" data-i18n="nav_check">Check a leaf</a>
+        <a href="#district" data-i18n="nav_board">District board</a>
+        <a href="#how" data-i18n="nav_how">How it works</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_evidence">Evidence</h4>
+        <a href="#evidence" data-i18n="nav_evidence">Evidence</a>
+        <a href="#business" data-i18n="nav_business">Business</a>
+        <a href="#about" data-i18n="nav_about">About</a>
+      </div>
+      <div class="foot-col">
+        <h4 data-i18n="foot_about">The project</h4>
+        <span data-i18n="foot_by">Built by Mina Hany</span>
+        <span data-i18n="foot_event">IASC 2026 entry</span>
+        <span data-i18n="foot_noaccount">No accounts, no names</span>
+      </div>
+    </div>
+    <div class="foot-bottom">
+      <span data-i18n="foot_rights">Fieldline · a prototype, not a diagnosis service</span>
+      <span data-i18n="foot_lang">Arabic and English</span>
+    </div>
+  </div>
 </footer>
+
 <script type="module" src="app.js"></script>
 </body>
 </html>
