@@ -7,9 +7,12 @@ same problem keeps appearing.
 
 **Status: live, in Arabic and English.** The site is live, every screen works, and the analysis
 switch is on: a photo you upload is sent to the Fieldline route on the existing Worker and
-analysed by a Gemini vision model. Accuracy on held-out photos is 61.1% on diseased leaves against
-a 70% bar set before the run, so the number is published as a miss rather than claimed. Read
-"What is built" before judging anything here as working.
+analysed by a Gemini vision model. Two measured runs, on two different sets of 48 PlantVillage
+photos. The first run named 22 of 36 diseased leaves correctly (61.1%) and refused 11 of 12 healthy
+leaves, below the 70% bar written down before it; the revised prompt was written against that set,
+so its figure is not held out. On a second set, never used to write the revised prompt, the revised
+run named 28 of 36 correctly (77.8%) and refused 12 of 12 healthy leaves. Read "What is built"
+before judging anything here as working.
 
 ---
 
@@ -27,7 +30,7 @@ a 70% bar set before the run, so the number is published as a miss rather than c
 | Photo-quality gate | **Built** | Runs in the browser before anything is sent: size, brightness and a sharpness score produce a specific retake reason, with an "analyse anyway" option. |
 | District board split | **Built** | Amber "unconfirmed district cluster" cards (3+ same disease, one district, 7 days) are visually separate from dashed grey single reports. Recency filter 7 / 14 / 30 days, default 14. |
 | Share summary | **Built** | Builds a text summary for an extension officer; the photo goes only through the phone's share sheet when the user taps it. Falls back to saving a .txt on the device. |
-| Accuracy on labelled photos | **Measured, and it missed the bar** | 48 held-out PlantVillage photos: 22 of 36 diseased leaves named correctly (61.1%), 11 of 12 healthy leaves refused (91.7%). The bar set before the run was 70% on diseased leaves, so the accuracy claim is not made on the site; the number and the failure list are published on the Evidence page. Script: `evidence/accuracy.mjs`. |
+| Accuracy on labelled photos | **Measured twice, published in full** | Two runs on 20 December 2026, 48 photos each, six per class. First run, first set: 22 of 36 diseased leaves named correctly (61.1%), 11 of 12 healthy leaves refused (91.7%), below the 70% bar written down before it; the revised prompt was written against that set, so its figure is not held out. Revised run, second set never used to write the revised prompt: 28 of 36 (77.8%), 12 of 12 healthy refused (100%). Per-class table, confidence bands and every failure are on the Evidence page. Script: `evidence/accuracy.mjs`; the published figures come from `evidence/accuracy-heldout.json`. |
 | Accuracy in the field | **Not measured** | Curated close-ups are not a farmer's photo in poor light. That is what the photo-quality gate is for, and it is not part of the accuracy test. |
 
 ## How the analysis path works
@@ -125,13 +128,17 @@ What can honestly be said:
 
 ## The evidence page, in one paragraph
 
-The one number the project publishes is computed, not written: `evidence/accuracy.mjs` reads the
-prompt, the JSON schema and the model names out of `worker.js`, runs them over 48 photos that were
-kept out of the prompt work, and writes `evidence/accuracy-heldout.json`, which the site fetches and
-renders. The bar was written down in `evidence/accuracy-preregistration.md` before the run. It was
-missed on diseased leaves, so the site publishes the miss and the per-class failure list instead of
-the claim. The confidence band is the useful part: high was right 13 times out of 14, medium 9 out
-of 22, which is why the report says "ask an officer" at medium.
+The numbers the project publishes are computed, not written: `evidence/accuracy.mjs` reads the
+prompt, the JSON schema and the model names out of `worker.js` and scores labelled photos, and the
+site renders `evidence/accuracy-heldout.json`, the file behind every figure on the Evidence page.
+Two runs are published, on two different sets of 48 photos, never mixed. The first run, on the first
+set: 22 of 36 diseased leaves named correctly (61.1%) and 11 of 12 healthy leaves refused (91.7%),
+below the 70% bar written down in `evidence/accuracy-preregistration.md` before it. The revised
+prompt was written against that set, so its figure is not held out and is not used as one. The
+revised run, on a second set of 48 photos that the revised prompt was never written against: 28 of
+36 (77.8%) and 12 of 12 healthy refused (100%). The confidence band is the useful part: on the
+published run high was right 14 times out of 15 and medium 14 out of 21, which is why the report
+says "ask an officer" at medium.
 
 ## Business, on the page
 
