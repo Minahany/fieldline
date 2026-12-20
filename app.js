@@ -1,5 +1,5 @@
-import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221j";
-import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221j";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js?v=20261221k";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName, cropList, riskName } from "./i18n.js?v=20261221k";
 
 const SAMPLE_REPORTS = [
   { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
@@ -296,7 +296,8 @@ async function renderEvidence() {
     const confusions = {};
     for (const row of data.rows || []) {
       if (String(row.verdict || "") !== "wrong") continue;
-      const key = classLabel(row.class, arabic) + " → " + diseaseName(title(row.disease), arabic);
+      const said = row.disease ? diseaseName(title(row.disease), arabic) : (arabic ? "غير متأكد" : "not sure");
+      const key = classLabel(row.class, arabic) + " → " + said;
       confusions[key] = (confusions[key] || 0) + 1;
     }
     const top = Object.entries(confusions).sort((a, b) => b[1] - a[1]).slice(0, 5);
