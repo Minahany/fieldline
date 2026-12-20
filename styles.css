@@ -111,3 +111,23 @@ section[hidden]{display:none !important}
 .single h3{margin:0 0 2px;font-size:15px;color:var(--ink)}
 .single .tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2)}
 #qualityReasons{margin:8px 0 12px;padding-left:18px;color:var(--warn)}
+
+.brand{display:inline-flex;align-items:center;gap:9px}
+.brand-mark{width:26px;height:26px;display:block}
+.brand::before{content:none}
+.about-lockup{display:block;max-width:260px;height:auto;margin:6px 0 18px}
+.block{border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:0 0 16px;background:var(--bg-2)}
+.block.from-photo{border-left:3px solid var(--accent)}
+.block.general-info{border-left:3px solid var(--ok)}
+.eyebrow{margin:0 0 10px;font-size:12px;text-transform:uppercase;letter-spacing:.09em;color:var(--ink-2)}
+.block-title{font-size:16px;margin:18px 0 8px}
+.estimate-note{margin:4px 0 10px;color:var(--ink-2);font-size:14px}
+.block dl{display:grid;grid-template-columns:150px 1fr;gap:8px 16px;margin:0}
+.block dt{color:var(--ink-2);font-size:14px}
+.block dd{margin:0}
+.callout{border:1px solid var(--accent);border-radius:12px;padding:14px 16px;margin-top:16px}
+.callout p{margin:0 0 10px}
+.empty-state{border:1px dashed var(--line);border-radius:12px;padding:18px;background:transparent}
+.empty-state h3{margin:0 0 6px;font-size:16px}
+.empty-state p{margin:0;color:var(--ink-2);font-size:14px}
+@media (max-width:560px){.block dl{grid-template-columns:1fr}}

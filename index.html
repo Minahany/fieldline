@@ -8,10 +8,10 @@
 </head>
 <body>
 <header class="topbar">
-  <a class="brand" href="#home">Fieldline</a>
+  <a class="brand" href="#home"><span>Fieldline</span></a>
   <nav>
-    <a href="#check">Check a leaf</a>
-    <a href="#district">District</a>
+    <a href="#check">Check leaf</a>
+    <a href="#district">Board</a>
     <a href="#how">How it works</a>
     <a href="#about">About</a>
   </nav>
@@ -22,21 +22,21 @@
   <section id="home" class="view">
     <h1>Photograph one leaf. Find out what is wrong, and whether your district should know.</h1>
     <p class="lead">
-      Fieldline reads the photo, names the likely problem with an honest confidence band, and gives
-      three things you can do without spending much. Reports are counted anonymously, and when
+      Fieldline reads the photo, names the likely problem and says how sure it is, then gives three
+      things you can do without spending much. Reports are counted anonymously, and when
       three farmers in the same district report the same problem in a week, the district gets a
       warning marked unconfirmed.
     </p>
     <div class="cta-row">
-      <a class="btn primary" href="#check">Check a leaf</a>
-      <a class="btn" href="#district">See the district board</a>
+      <a class="btn primary" href="#check">Check leaf</a>
+      <a class="btn" href="#district">View board</a>
     </div>
     <div class="cards">
       <article class="card">
         <h2>What you get</h2>
         <ul>
-          <li>The likely disease, or an honest "not sure".</li>
-          <li>A confidence band: high, medium or low. Not a fake percentage.</li>
+          <li>The likely problem, or an honest "not sure".</li>
+          <li>An honest estimate: high, medium or low. No made-up percentage.</li>
           <li>Three low-cost actions, plus what to check with an extension officer.</li>
         </ul>
       </article>
@@ -77,15 +77,15 @@
         <input type="text" id="crop" placeholder="tomato, wheat, maize, grape…">
       </label>
       <p class="privacy">Your photo is sent for analysis and not stored. A report keeps only crop, disease, district and date.</p>
-      <button class="btn primary" type="submit" id="analyseBtn">Analyse the photo</button>
+      <button class="btn primary" type="submit" id="analyseBtn">Analyse</button>
     </form>
     <div class="panel" id="qualityPanel" hidden>
       <h2>Before we analyse: retake this photo</h2>
       <ul id="qualityReasons"></ul>
       <p class="note">A clear, well-lit close-up gives a safer answer. You can still analyse it if you want.</p>
       <div class="cta-row">
-        <button class="btn" type="button" id="retakeBtn">Choose another photo</button>
-        <button class="btn primary" type="button" id="forceBtn">Analyse anyway</button>
+        <button class="btn" type="button" id="retakeBtn">Retake</button>
+        <button class="btn primary" type="button" id="forceBtn">Use photo</button>
       </div>
     </div>
   </section>
@@ -95,9 +95,9 @@
     <p class="demo-banner" id="demoBanner" hidden></p>
     <div id="resultBody"></div>
     <div class="cta-row">
-      <button class="btn primary" id="reportBtn">Add this to my district board</button>
-      <button class="btn" id="shareBtn">Save or share a summary</button>
-      <a class="btn" href="#check">Check another leaf</a>
+      <button class="btn primary" id="reportBtn">Add to board</button>
+      <button class="btn" id="shareBtn">Share summary</button>
+      <a class="btn" href="#check">Check another</a>
     </div>
     <p class="note" id="shareNote" hidden></p>
     <p class="note" id="reportNote" hidden></p>
@@ -135,7 +135,7 @@
     <h1>How it works</h1>
     <ol class="steps">
       <li><strong>You take one photo.</strong> The page shrinks it and removes the photo's own metadata before sending.</li>
-      <li><strong>The model names the problem.</strong> It is asked only for the likely disease, a confidence band, and the visual evidence it used.</li>
+      <li><strong>The model names the problem.</strong> It is asked only for the likely disease, how sure it is (high, medium or low), and the evidence it used from the photo.</li>
       <li><strong>The facts come from a table, not the model.</strong> Host crops, spread risk and the three actions come from a fixed reference list with named public sources.</li>
       <li><strong>You get a report, or a "not sure".</strong> An unclear photo or a healthy leaf gets a retake-or-ask message instead of a forced diagnosis.</li>
       <li><strong>Your district counts reports.</strong> Three reports of the same disease in one district within seven days raise an unconfirmed alert.</li>
@@ -166,6 +166,7 @@
 
   <section id="about" class="view" hidden>
     <h1>About Fieldline</h1>
+    
     <p>
       Fieldline is a student project entered in the International AI Startup Challenge. It is a
       working prototype, not a deployed service, and it is honest about that: the diagnosis path is

@@ -142,43 +142,57 @@ function renderResult(data) {
   banner.hidden = !data.demo;
   if (data.demo) banner.textContent = DEMO_LABEL;
 
+  const fromPhoto = el("section", "block from-photo");
+  fromPhoto.appendChild(el("p", "eyebrow", "From your photo"));
   const head = el("div", "result-head");
   if (data.status === "not_sure") {
     head.appendChild(el("span", "disease", "Not sure from this photo"));
   } else {
     head.appendChild(el("span", "disease", data.disease || "Unnamed problem"));
-    head.appendChild(el("span", "band " + (data.confidence_band || "low"), (data.confidence_band || "low") + " confidence"));
+    head.appendChild(el("span", "band " + (data.confidence_band || "low"), "Estimated: " + (data.confidence_band || "low")));
   }
-  body.appendChild(head);
-
-  if (data.confidence_reason) body.appendChild(el("p", "evidence", data.confidence_reason));
+  fromPhoto.appendChild(head);
+  fromPhoto.appendChild(el("p", "estimate-note", "An estimate from one photo, not a confirmed diagnosis."));
+  if (data.confidence_reason) fromPhoto.appendChild(el("p", "evidence", data.confidence_reason));
   if (Array.isArray(data.visual_evidence) && data.visual_evidence.length) {
-    body.appendChild(el("p", "evidence", "What the model says it saw: " + data.visual_evidence.join(", ")));
+    fromPhoto.appendChild(el("p", "evidence", "What the model saw: " + data.visual_evidence.join(", ")));
   }
+  body.appendChild(fromPhoto);
 
+  const general = el("section", "block general-info");
+  general.appendChild(el("p", "eyebrow", "General information, not from your photo"));
   if (data.reference) {
-    const facts = el("div", "facts");
     const dl = el("dl");
     const add = (k, v) => { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); };
-    add("Host crops", data.reference.host_crops.join(", "));
+    add("Crops this hits", data.reference.host_crops.join(", "));
     add("Spread risk", data.reference.spread_risk);
-    add("Spread", data.reference.spread_note);
+    add("How it spreads", data.reference.spread_note);
     add("Source", data.reference.source);
-    facts.appendChild(dl);
-    facts.appendChild(el("p", "source", "General information about this disease from the named source, not read from your photo."));
-    body.appendChild(facts);
+    general.appendChild(dl);
+  } else {
+    general.appendChild(el("p", "note", "This problem is not in our reference table, so the steps below are general."));
   }
 
+  general.appendChild(el("h2", "block-title", data.status === "not_sure" ? "What to do next" : "General steps for this problem"));
   const list = el("ol", "actions");
-  for (const a of data.actions || []) {
+  for (const action of data.actions || []) {
     const li = el("li");
-    li.appendChild(el("strong", null, a.title));
-    li.appendChild(document.createTextNode(a.detail));
+    li.appendChild(el("strong", null, action.title));
+    li.appendChild(document.createTextNode(action.detail));
     list.appendChild(li);
   }
-  body.appendChild(list);
+  general.appendChild(list);
 
-  for (const n of data.notices || []) body.appendChild(el("p", "note", n));
+  const officer = el("div", "callout");
+  officer.appendChild(el("p", null, "Before you buy any chemical, confirm the product and the dose with an extension officer."));
+  const officerBtn = el("button", "btn", "Ask an extension officer");
+  officerBtn.type = "button";
+  officerBtn.addEventListener("click", shareSummary);
+  officer.appendChild(officerBtn);
+  general.appendChild(officer);
+  body.appendChild(general);
+
+  for (const note of data.notices || []) body.appendChild(el("p", "note", note));
 
   document.getElementById("reportNote").hidden = true;
   document.getElementById("shareNote").hidden = true;
@@ -191,7 +205,10 @@ function renderDistrict() {
   const clusterBox = document.getElementById("alertList");
   clusterBox.innerHTML = "";
   if (!split.clusters.length) {
-    clusterBox.appendChild(el("p", "note", "No district has three reports of the same disease in the last seven days."));
+    const empty = el("div", "empty-state");
+    empty.appendChild(el("h3", null, "No district has three reports yet"));
+    empty.appendChild(el("p", null, "The board fills up when three farmers in the same district report the same problem inside a week. Two reports are shown below as single reports, and a single report is never an alert."));
+    clusterBox.appendChild(empty);
   }
   for (const c of split.clusters) {
     const card = el("div", "alert");
@@ -231,7 +248,7 @@ async function shareSummary() {
   if (!last) { note.textContent = "Check a leaf first."; return; }
   const disease = last.status === "diagnosis" ? (last.reference ? last.reference.name : last.disease) : "not sure from the photo";
   const lines = [
-    "Fieldline summary" + (last.demo ? " (DEMO OUTPUT, not a live analysis)" : ""),
+    "Fieldline — leaf check summary" + (last.demo ? " (DEMO OUTPUT, not a live analysis)" : ""),
     "Crop: " + (last.crop || "not given"),
     "Likely problem: " + disease,
     "Confidence: " + (last.confidence_band || "low"),
