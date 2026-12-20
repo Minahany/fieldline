@@ -518,7 +518,7 @@ footer { border-top: 1px solid var(--line); margin-top: 40px; padding: 46px 0 40
 .hook { margin: 14px 0 0; font-size: 15px; line-height: 1.55; color: var(--muted); max-width: 62ch; }
 .hook .cite { margin-inline-start: 6px; white-space: nowrap; }
 .solves { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 0; border-top: 1px solid var(--line); }
-.solves li { padding: 16px 0 16px 30px; border-bottom: 1px solid var(--line); position: relative; font-size: 15px; }
+.solves li { padding-block: 16px; padding-inline-start: 30px; padding-inline-end: 0; border-bottom: 1px solid var(--line); position: relative; font-size: 15px; }
 .solves li::before { content: ""; position: absolute; inset-inline-start: 2px; top: 22px; width: 14px; height: 8px; border-inline-start: 2px solid var(--green); border-bottom: 2px solid var(--green); transform: rotate(-45deg); }
 .owner-card { display: flex; gap: 14px; align-items: center; margin: 18px 0 22px; padding: 16px 18px; background: var(--card); border: 1px solid var(--line); border-radius: 14px; }
 .owner-mark { width: 46px; height: 46px; flex: none; border-radius: 12px; background: var(--green); color: var(--paper); display: grid; place-items: center; font-weight: 800; font-size: 15px; }
