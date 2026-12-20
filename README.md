@@ -5,10 +5,11 @@ plain-language report with an estimate of how sure the model is and three low-co
 the report is counted anonymously into a district board that can warn nearby farmers when the
 same problem keeps appearing.
 
-**Status: working demo on sample output, in Arabic and English.** The site is live and every screen works, but the
-analysis switch is off, so results and reports are stored samples, labelled as demo output. The
-Worker code is written and tested against the model and is not deployed. Read "What is built"
-before judging anything here as working.
+**Status: live, in Arabic and English.** The site is live, every screen works, and the analysis
+switch is on: a photo you upload is sent to the Fieldline route on the existing Worker and
+analysed by a Gemini vision model. Accuracy on held-out photos is 61.1% on diseased leaves against
+a 70% bar set before the run, so the number is published as a miss rather than claimed. Read
+"What is built" before judging anything here as working.
 
 ---
 
@@ -16,12 +17,13 @@ before judging anything here as working.
 
 | Part | State | Notes |
 | --- | --- | --- |
-| Worker code (`worker.js`) | **Built, tested locally, not deployed** | Runs end to end against a stubbed model in `test-local.mjs`. Deployment needs a Cloudflare account and a model key. A placeholder Worker does exist at `fieldline-ai.minahany.workers.dev` from earlier testing: it returns a test response, it holds no key, and the analysis endpoint is not wired to it. |
-| Live vision call | **Tested, currently switched off** | Real calls were made on 20 Dec 2026 on the free tier, with results recorded in `test-results-2026-12-20.md`. The site calls no model today. |
+| Live analysis route | **Deployed** | `deploy/route.js` answers `/fieldline/api/health` and `/fieldline/api/diagnose` on the existing `baraka-ai` Worker, so it uses the Gemini secret that Worker already holds and no key is copied anywhere. Baraka's own code and secret are untouched; the only change to it is one dispatch line for paths starting `/fieldline/`. |
+| Live vision call | **Live** | The Check a leaf page posts the photo to the route and shows the model's answer. Real calls on 20 Dec 2026 on the free tier, recorded in `test-results-2026-12-20.md`. |
+| Standalone Worker (`worker.js`) | **Kept for the local tests, not the deployed one** | Runs end to end against a stubbed model in `test-local.mjs`. The deployed code is `deploy/route.js`. |
 | Disease reference table | **Built** | 9 diseases, each with host crops, spread risk, three actions and a named public source. Shown in the report as general information, never as something read from the photo. |
 | Photo metadata stripping | **Built and verified** | EXIF/GPS/text chunks are removed inside the Worker before the image is sent to the model. The test adds fake EXIF and checks it does not reach the model. |
 | District alert rule | **Built in the demo** | Three or more reports of the same disease in one district within seven days raise an unconfirmed cluster. Every report in the demo is labelled sample data. |
-| Site (`index.html`, `styles.css`, `app.js`, `i18n.js`) | **Built, running on demo output** | Eight views: Home, Check a leaf, Result, District board, Evidence, Business, How it works, About. One nav bar, dark, Arabic + English with RTL. Every result is labelled demo output until the endpoint is set, and a sample report opens without uploading a photo. |
+| Site (`index.html`, `styles.css`, `app.js`, `i18n.js`) | **Built, live** | Eight views: Home, Check a leaf, Result, District board, Evidence, Business, How it works, About. One nav bar, dark, Arabic + English with RTL. Results come from the live route; a sample report still opens without uploading a photo and is labelled demo output. |
 | Photo-quality gate | **Built** | Runs in the browser before anything is sent: size, brightness and a sharpness score produce a specific retake reason, with an "analyse anyway" option. |
 | District board split | **Built** | Amber "unconfirmed district cluster" cards (3+ same disease, one district, 7 days) are visually separate from dashed grey single reports. Recency filter 7 / 14 / 30 days, default 14. |
 | Share summary | **Built** | Builds a text summary for an extension officer; the photo goes only through the phone's share sheet when the user taps it. Falls back to saving a .txt on the device. |
@@ -50,15 +52,15 @@ demo output:
 
 ```js
 export const ANALYSIS = {
-  endpoint: "",     // set to "https://fieldline-ai.minahany.workers.dev" to go live
-  demo: true        // when endpoint is empty, sample results are returned and labelled
+  endpoint: "https://baraka-ai.minahany.workers.dev/fieldline",
+  demo: false       // set endpoint back to "" and every result becomes labelled sample output
 };
 ```
 
-While `endpoint` is empty, `analyseLeaf()` returns a sample result and every result carries
-`demo: true` plus a visible "demo output, not a live analysis" label, so the site can never
-pretend a canned result is a live diagnosis. When the endpoint is set, the same function posts
-the photo to the Worker.
+With `endpoint` set, `analyseLeaf()` posts the photo to the route and the result carries
+`demo: false`, so the page shows a LIVE badge and no demo banner. Set `endpoint` back to "" and
+the same function returns a stored sample instead, labelled "demo output, not a live analysis",
+so the site can never pretend a canned result is a live diagnosis.
 
 ## District alerts (specified, not built)
 
@@ -157,9 +159,9 @@ things that would kill it.
 Open `index.html` with any static server (or the repo's GitHub Pages later). It is one page with
 hash routes: `#home`, `#check`, `#result`, `#district`, `#how`, `#about`.
 
-- The header carries a `DEMO MODE` badge while `ANALYSIS.endpoint` is empty, every result opens
-  with a demo banner, every district card carries a sample-data badge, and any shared summary is
-  marked as demo output.
+- The header carries a `LIVE` badge while `ANALYSIS.endpoint` is set, and a `DEMO MODE` badge when
+  it is empty. Demo results open with a demo banner and any shared summary from them is marked as
+  demo output; live results are not.
 - The district rule lives in one function, `splitReports()`: clusters need three reports of the
   same disease in one district inside seven days; single reports are shown separately and are
   explicitly not alerts.
@@ -172,12 +174,14 @@ late blight, tomato early blight, tomato Septoria leaf spot, tomato healthy, pot
 potato early blight, grape black rot, maize northern leaf blight, maize common rust). Run
 `node test-live.mjs <worker-url> <photo-dir>` once the live path is switched on.
 
-## Deploying the Worker
+## Deploying
 
-```bash
-npx wrangler deploy                     # deploys worker.js as fieldline-ai
-npx wrangler secret put GEMINI_API_KEY  # paste the key when prompted; it never enters the repo
-```
+The live analysis is one extra route on the existing `baraka-ai` Worker. It reuses the Gemini
+secret that Worker already holds, so no key is copied anywhere. `deploy/README.md` has the exact
+commands; in short: read the live Worker, run `node deploy/patch-worker.mjs`, `node --check` the
+patched file, deploy it with the same name and compatibility date, then test Baraka's own endpoint
+first and `/fieldline/api/health` second. `deploy/route.js` also strips EXIF, GPS and text chunks
+from the photo before it goes to the model, which is what the How it works page promises.
 
 The key lives only as a Worker secret. It is never in this repo, never in the page, and never in
 a request the browser can see.
