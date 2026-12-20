@@ -62,7 +62,7 @@
       </label>
       <label class="field">
         <span>District</span>
-        <select id="district">
+        <select id="districtSelect">
           <option value="">Choose your district</option>
           <option>Beheira</option>
           <option>Sharqia</option>
@@ -79,6 +79,15 @@
       <p class="privacy">Your photo is sent for analysis and not stored. A report keeps only crop, disease, district and date.</p>
       <button class="btn primary" type="submit" id="analyseBtn">Analyse the photo</button>
     </form>
+    <div class="panel" id="qualityPanel" hidden>
+      <h2>Before we analyse: retake this photo</h2>
+      <ul id="qualityReasons"></ul>
+      <p class="note">A clear, well-lit close-up gives a safer answer. You can still analyse it if you want.</p>
+      <div class="cta-row">
+        <button class="btn" type="button" id="retakeBtn">Choose another photo</button>
+        <button class="btn primary" type="button" id="forceBtn">Analyse anyway</button>
+      </div>
+    </div>
   </section>
 
   <section id="result" class="view" hidden>
@@ -87,8 +96,10 @@
     <div id="resultBody"></div>
     <div class="cta-row">
       <button class="btn primary" id="reportBtn">Add this to my district board</button>
+      <button class="btn" id="shareBtn">Save or share a summary</button>
       <a class="btn" href="#check">Check another leaf</a>
     </div>
+    <p class="note" id="shareNote" hidden></p>
     <p class="note" id="reportNote" hidden></p>
   </section>
 
@@ -99,8 +110,21 @@
       seven days. Every alert is marked unconfirmed until a person checks it.
     </p>
     <p class="sample-badge">Sample data: these reports are made up for the demo, not real farmer reports.</p>
+    <label class="field filter">
+      <span>Show reports from</span>
+      <select id="recency">
+        <option value="7">the last 7 days</option>
+        <option value="14" selected>the last 14 days</option>
+        <option value="30">the last 30 days</option>
+      </select>
+    </label>
+    <h2>District clusters</h2>
+    <p class="note">Three or more reports of the same disease in one district within seven days. Every cluster is unconfirmed.</p>
     <div id="alertList" class="alert-list"></div>
-    <h2>Reports this week</h2>
+    <h2>Single reports</h2>
+    <p class="note">One or two reports. These are not alerts: they are worth a look, nothing more.</p>
+    <div id="singleList" class="single-list"></div>
+    <h2>Reports in the selected period</h2>
     <table class="table" id="reportTable">
       <thead><tr><th>District</th><th>Crop</th><th>Disease</th><th>Date</th><th>Status</th></tr></thead>
       <tbody></tbody>

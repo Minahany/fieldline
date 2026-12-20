@@ -100,3 +100,14 @@ footer{
   .facts dl{grid-template-columns:1fr}
   main{padding-top:22px}
 }
+
+/* quality gate, district split, share */
+section[hidden]{display:none !important}
+.filter{margin:0 0 18px;max-width:260px}
+.single-list{display:grid;gap:10px}
+.single{
+  border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:transparent;color:var(--ink-2);
+}
+.single h3{margin:0 0 2px;font-size:15px;color:var(--ink)}
+.single .tag{font-size:11px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2)}
+#qualityReasons{margin:8px 0 12px;padding-left:18px;color:var(--warn)}
