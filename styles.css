@@ -164,3 +164,49 @@ section.view{scroll-margin-top:84px}
 /* the report table scrolls inside its own box instead of widening the page */
 .table-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch}
 .table{min-width:520px}
+
+/* ---------- language toggle ---------- */
+.lang-toggle{
+  font:inherit;font-size:14px;background:transparent;color:var(--ink-2);
+  border:1px solid var(--line);border-radius:999px;padding:4px 12px;cursor:pointer;
+}
+.lang-toggle:hover{color:var(--ink);border-color:var(--ink-2)}
+body.rtl{font-family:"Segoe UI","Noto Naskh Arabic","Amiri",Tahoma,Arial,sans-serif}
+body.rtl .brand::before{margin-right:0;margin-left:8px}
+body.rtl .mode-badge{margin-left:0;margin-right:auto}
+body.rtl .privacy{border-left:0;border-right:2px solid var(--line);padding-left:0;padding-right:10px}
+body.rtl .skip{left:auto;right:-9999px;border-radius:0 0 0 10px}
+body.rtl .skip:focus{right:0;left:auto}
+body.rtl .table{min-width:520px}
+body.rtl th,body.rtl td{text-align:right}
+
+/* ---------- sourced problem figures ---------- */
+.section-title{margin-top:36px}
+.sourced{list-style:none;padding:0;margin:12px 0}
+.sourced li{
+  background:var(--bg-2);border:1px solid var(--line);border-radius:var(--radius);
+  padding:14px 16px;margin:0 0 10px;
+}
+.sourced li span{display:block;color:var(--ink)}
+.cite{
+  display:inline-block;margin-top:8px;font-size:13px;color:var(--accent);
+  border-bottom:1px dotted var(--accent);
+}
+.cite:hover{text-decoration:none;border-bottom-style:solid}
+
+/* ---------- plain lists and evidence blocks ---------- */
+.plain{padding-left:20px}
+body.rtl .plain{padding-left:0;padding-right:20px}
+.plain li{margin:0 0 10px;color:var(--ink-2)}
+.plain li strong{color:var(--ink)}
+.verdict{
+  font-size:16px;line-height:1.6;border-left:3px solid var(--accent);
+  padding:10px 14px;background:var(--bg-2);border-radius:0 10px 10px 0;margin:0 0 14px;
+}
+body.rtl .verdict{border-left:0;border-right:3px solid var(--accent);border-radius:10px 0 0 10px}
+.verdict.miss{border-left-color:var(--bad)}
+body.rtl .verdict.miss{border-right-color:var(--bad)}
+.verdict.pass{border-left-color:var(--ok)}
+body.rtl .verdict.pass{border-right-color:var(--ok)}
+.band-row{margin:6px 0;color:var(--ink-2)}
+.band-row strong{color:var(--ink)}

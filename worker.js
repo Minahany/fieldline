@@ -329,9 +329,10 @@ const NOT_SURE_ACTIONS = [
 const RESPONSE_SCHEMA = {
   type: "object",
   properties: {
-    status: { type: "string", enum: ["diagnosis", "not_sure"] },
+    status: { type: "string", enum: ["diagnosis", "not_sure", "outside_list"] },
     crop: { type: "string" },
     disease: { type: "string" },
+    runner_up: { type: "string" },
     confidence_band: { type: "string", enum: ["high", "medium", "low"] },
     confidence_reason: { type: "string" },
     visual_evidence: { type: "array", items: { type: "string" } },
@@ -340,6 +341,7 @@ const RESPONSE_SCHEMA = {
     "status",
     "crop",
     "disease",
+    "runner_up",
     "confidence_band",
     "confidence_reason",
     "visual_evidence",
@@ -349,11 +351,24 @@ const RESPONSE_SCHEMA = {
 const PROMPT = [
   "You are looking at a photo a farmer took of one crop leaf with a phone camera.",
   "Report only what you can actually see in this photo. Do not guess beyond the image.",
-  "Decide: is there a clear, recognisable disease pattern on this leaf?",
-  "If the photo does not show a leaf clearly, or the leaf looks healthy with no disease signs, or the symptoms are too generic to name a disease, set status to 'not_sure' and leave disease empty.",
-  "If you can name a likely disease, set status to 'diagnosis' and name the single most likely disease.",
+  "Answer from this fixed list of diseases only, because these are the ones the product has sourced facts for:",
+  "late blight, early blight, Septoria leaf spot, leaf rust (brown rust), stem rust, bacterial blight (rice), black rot (grape), northern corn leaf blight, downy mildew (cucurbits).",
+  "Use these differences before you answer:",
+  "Septoria leaf spot: many small round spots with grey-white centres and dark edges, no concentric rings, lower leaves first.",
+  "Early blight: fewer, larger brown spots with clear concentric rings and often a yellow halo, starting on older lower leaves.",
+  "Early blight and late blight are the pair that gets confused. If you can see concentric rings, answer early blight. Late blight has no rings: it is large, irregular, water-soaked, pale grey-green, and it crosses the whole leaf in cool wet weather.",
+  "Late blight: large water-soaked grey-green patches that spread fast, with white fuzzy growth underneath in wet weather.",
+  "Black rot (grape): small brown leaf spots with dark borders and tiny black dots inside them.",
+  "Northern corn leaf blight: long cigar-shaped grey-green lesions running along the leaf.",
+  "Leaf rust: small orange-brown powdery pustules that rub off. Stem rust: larger dark red-brown pustules on stems as well as leaves.",
+  "Downy mildew (cucurbits): angular yellow patches limited by the leaf veins, with grey-purple growth underneath.",
+  "Bacterial blight (rice): water-soaked streaks from the leaf tip that turn yellow-white.",
+  "If the leaf looks healthy with no disease signs, or the photo does not show one leaf clearly, or the symptoms are too generic to name a disease, set status to 'not_sure' and leave disease empty.",
+  "If the symptoms clearly match a disease that is not on the list, set status to 'outside_list' and name it in disease; the product has no sourced facts for it and will send the farmer to an officer.",
+  "Otherwise set status to 'diagnosis' and name the single most likely disease from the list.",
   "Name the crop only if the leaf clearly shows it; use 'uncertain' otherwise.",
-  "Set confidence_band to 'high' only when the pattern is textbook for that one disease, 'medium' when one or two others are plausible, 'low' when the photo is poor, the crop is uncertain, or the symptoms are generic.",
+  "Set confidence_band to 'high' only when one listed disease explains every symptom you can see and the others are ruled out by what you see; 'medium' when two listed diseases remain plausible; 'low' when the photo is poor, the crop is uncertain, or the symptoms are generic.",
+  "Name the second most likely disease from the list in runner_up, or 'none' if no second disease is plausible.",
   "Give a one-sentence reason for the confidence band.",
   "List the visual evidence you actually used, one short phrase each.",
   "Do not list treatments, do not list host crops, and do not say how fast the disease spreads: other parts of the system handle those.",
@@ -694,7 +709,8 @@ export default {
       }
 
       const result = out.result;
-      const status = result.status === "diagnosis" ? "diagnosis" : "not_sure";
+      const status =
+        result.status === "diagnosis" ? "diagnosis" : result.status === "outside_list" ? "outside_list" : "not_sure";
       const match = status === "diagnosis" ? findDisease(result.disease) : null;
       const reference = match ? referenceEntry(match) : null;
       const actions = reference ? reference.actions : status === "diagnosis" ? GENERAL_ACTIONS : NOT_SURE_ACTIONS;
@@ -706,6 +722,11 @@ export default {
       if (status === "not_sure") {
         notices.unshift(
           "No clear disease pattern was found in this photo. Retake the photo, or ask an extension officer if the plant is clearly damaged."
+        );
+      }
+      if (status === "outside_list") {
+        notices.unshift(
+          "This looks like a disease outside the nine the product has sourced facts for, so no treatment detail is given here. Ask an extension officer before spending on any product."
         );
       }
       if (status === "diagnosis" && !reference) {
@@ -721,7 +742,8 @@ export default {
           demo: true,
           status,
           crop: result.crop || "uncertain",
-          disease: status === "diagnosis" ? result.disease || "" : "",
+          disease: status === "diagnosis" || status === "outside_list" ? result.disease || "" : "",
+          runner_up: status === "diagnosis" ? result.runner_up || "" : "",
           confidence_band: result.confidence_band || "low",
           confidence_reason: result.confidence_reason || "",
           visual_evidence: Array.isArray(result.visual_evidence) ? result.visual_evidence : [],

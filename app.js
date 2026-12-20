@@ -1,16 +1,17 @@
-import { ANALYSIS, DEMO_LABEL, analyseLeaf } from "./analysis.js";
+import { ANALYSIS, DEMO_LABEL, SAMPLE_RESULT, analyseLeaf } from "./analysis.js";
+import { t, getLang, setLanguage, savedLanguage, districtName, diseaseName } from "./i18n.js";
 
 const SAMPLE_REPORTS = [
-  { district: "Beheira",  crop: "tomato", disease: "Late blight",               date: "2026-12-18", sample: true },
-  { district: "Beheira",  crop: "potato", disease: "Late blight",               date: "2026-12-19", sample: true },
-  { district: "Beheira",  crop: "tomato", disease: "Late blight",               date: "2026-12-20", sample: true },
-  { district: "Sharqia",  crop: "wheat",  disease: "Leaf rust (brown rust)",     date: "2026-12-19", sample: true },
-  { district: "Sharqia",  crop: "wheat",  disease: "Leaf rust (brown rust)",     date: "2026-12-20", sample: true },
-  { district: "Minya",    crop: "tomato", disease: "Early blight",              date: "2026-12-17", sample: true },
-  { district: "Minya",    crop: "tomato", disease: "Early blight",              date: "2026-12-19", sample: true },
-  { district: "Minya",    crop: "potato", disease: "Early blight",              date: "2026-12-20", sample: true },
-  { district: "Fayoum",   crop: "grape",  disease: "Black rot (grape)",         date: "2026-12-18", sample: true },
-  { district: "Dakahlia", crop: "maize",  disease: "Northern corn leaf blight", date: "2026-12-20", sample: true },
+  { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-18", sample: true },
+  { district: "Beheira",  crop: "potato", disease: "Late blight",                date: "2026-12-19", sample: true },
+  { district: "Beheira",  crop: "tomato", disease: "Late blight",                date: "2026-12-20", sample: true },
+  { district: "Sharqia",  crop: "wheat",  disease: "Leaf rust (brown rust)",      date: "2026-12-19", sample: true },
+  { district: "Sharqia",  crop: "wheat",  disease: "Leaf rust (brown rust)",      date: "2026-12-20", sample: true },
+  { district: "Minya",    crop: "tomato", disease: "Early blight",               date: "2026-12-17", sample: true },
+  { district: "Minya",    crop: "tomato", disease: "Early blight",               date: "2026-12-19", sample: true },
+  { district: "Minya",    crop: "potato", disease: "Early blight",               date: "2026-12-20", sample: true },
+  { district: "Fayoum",   crop: "grape",  disease: "Black rot (grape)",          date: "2026-12-18", sample: true },
+  { district: "Dakahlia", crop: "maize",  disease: "Northern corn leaf blight",  date: "2026-12-20", sample: true },
   { district: "Sohag",    crop: "cucumber", disease: "Downy mildew (cucurbits)", date: "2026-12-09", sample: true }
 ];
 
@@ -43,7 +44,6 @@ function saveReport(report) {
     localStorage.setItem(REPORTS_KEY, JSON.stringify(saved));
   } catch (e) { /* storage blocked: the board still shows sample data */ }
 }
-
 function daysAgo(dateStr) {
   return (Date.parse(TODAY + "T00:00:00Z") - Date.parse(dateStr + "T00:00:00Z")) / DAY;
 }
@@ -75,9 +75,9 @@ async function checkPhotoQuality(file) {
   const reasons = [];
   let bitmap;
   try { bitmap = await createImageBitmap(file); }
-  catch (e) { return { reasons: ["This file could not be read as an image. Try a JPEG photo."] }; }
+  catch (e) { return { reasons: [getLang() === "ar" ? "الملف ده مش صورة نقدر نقراها. جرّب صورة JPEG." : "This file could not be read as an image. Try a JPEG photo."] }; }
   if (Math.max(bitmap.width, bitmap.height) < 700) {
-    reasons.push("The photo is small (" + bitmap.width + "×" + bitmap.height + "). Move closer, or use a higher resolution.");
+    reasons.push((getLang() === "ar" ? "الصورة صغيرة (" : "The photo is small (") + bitmap.width + "×" + bitmap.height + (getLang() === "ar" ? "). اقرب شوية أو استخدم دقة أعلى." : "). Move closer, or use a higher resolution."));
   }
   const w = 160;
   const h = Math.max(1, Math.round((bitmap.height / bitmap.width) * w));
@@ -95,8 +95,8 @@ async function checkPhotoQuality(file) {
     sum += v;
   }
   const brightness = sum / (w * h);
-  if (brightness < 45) reasons.push("The photo looks too dark. Take it in daylight, not in shade or at night.");
-  if (brightness > 225) reasons.push("The photo looks overexposed, or mostly white or sky.");
+  if (brightness < 45) reasons.push(getLang() === "ar" ? "الصورة مظلمة. صوّرها في نور النهار." : "The photo looks too dark. Take it in daylight.");
+  if (brightness > 225) reasons.push(getLang() === "ar" ? "الصورة فاتحة زيادة، أو أغلبها سما." : "The photo looks overexposed, or mostly white or sky.");
   let lap = 0;
   let n = 0;
   for (let y = 1; y < h - 1; y++) {
@@ -107,13 +107,11 @@ async function checkPhotoQuality(file) {
     }
   }
   const sharpness = n ? lap / n : 0;
-  if (sharpness < 6) {
-    reasons.push("The photo looks soft or out of focus. Hold the phone steady and tap the screen on the leaf before shooting.");
-  }
+  if (sharpness < 6) reasons.push(getLang() === "ar" ? "الصورة مش واضحة. ثبّت الموبايل ودوس على الورقة قبل التصوير." : "The photo looks soft or out of focus. Hold the phone steady and tap the screen on the leaf before shooting.");
   return { reasons };
 }
 
-const views = ["home", "check", "result", "district", "how", "about"];
+const views = ["home", "check", "result", "district", "evidence", "business", "how", "about"];
 
 function showView() {
   const id = (location.hash || "#home").replace("#", "");
@@ -125,6 +123,7 @@ function showView() {
     else { section.hidden = true; section.setAttribute("hidden", ""); }
   }
   if (target === "district") renderDistrict();
+  if (target === "evidence") renderEvidence();
   window.scrollTo({ top: 0 });
 }
 
@@ -135,71 +134,72 @@ function el(tag, cls, text) {
   return node;
 }
 
+function lang() { return getLang(); }
+
 function renderResult(data) {
   const body = document.getElementById("resultBody");
   const banner = document.getElementById("demoBanner");
   body.innerHTML = "";
   banner.hidden = !data.demo;
-  if (data.demo) {
-    banner.textContent = data.photoAnalysed === false
-      ? "Demo output: no photo was analysed. This is a stored sample result, shown so the flow can be seen."
-      : DEMO_LABEL;
-  }
+  if (data.demo) banner.textContent = data.photoAnalysed === false ? t("demo_no_photo") : (t("demo_label") || DEMO_LABEL);
 
   const fromPhoto = el("section", "block from-photo");
   fromPhoto.setAttribute("aria-labelledby", "fromPhotoHeading");
-  const eyebrow = el("h2", "eyebrow", "From your photo");
+  const eyebrow = el("h2", "eyebrow", t("result_from_photo"));
   eyebrow.id = "fromPhotoHeading";
   fromPhoto.appendChild(eyebrow);
 
   const head = el("div", "result-head");
-  if (data.status === "not_sure") {
-    head.appendChild(el("h3", "disease", "Not sure from this photo"));
-  } else {
-    head.appendChild(el("h3", "disease", data.disease || "Unnamed problem"));
-  }
+  if (data.status === "not_sure") head.appendChild(el("h3", "disease", t("result_not_sure")));
+  else if (data.status === "outside_list") head.appendChild(el("h3", "disease", t("result_outside")));
+  else head.appendChild(el("h3", "disease", data.reference ? diseaseName(data.reference.name, lang()) : (data.disease || "—")));
   fromPhoto.appendChild(head);
 
+  const bandNames = { high: { en: "high", ar: "عالي" }, medium: { en: "medium", ar: "متوسط" }, low: { en: "low", ar: "منخفض" } };
+  const band = (bandNames[data.confidence_band] || bandNames.low)[lang()];
   const estimate = data.status === "not_sure"
-    ? "The photo was not clear enough to name a problem. This is not a diagnosis."
-    : "Estimated: " + (data.confidence_band || "low") + ". An estimate from one photo, not a confirmed diagnosis.";
+    ? t("result_not_sure_note")
+    : data.status === "outside_list"
+      ? t("result_outside_note")
+      : t("estimate") + ": " + band + ". " + t("estimate_note");
   fromPhoto.appendChild(el("p", "estimate", estimate));
   if (data.confidence_reason) fromPhoto.appendChild(el("p", "evidence", data.confidence_reason));
+  if (data.runner_up && data.runner_up !== "none" && data.status === "diagnosis") {
+    fromPhoto.appendChild(el("p", "evidence", t("result_runner_up") + " " + data.runner_up + "."));
+  }
   if (Array.isArray(data.visual_evidence) && data.visual_evidence.length) {
-    fromPhoto.appendChild(el("p", "evidence", "What the model saw: " + data.visual_evidence.join(", ")));
+    fromPhoto.appendChild(el("p", "evidence", t("model_saw") + ": " + data.visual_evidence.join(", ")));
   }
   body.appendChild(fromPhoto);
 
   const general = el("section", "block general-info");
-  general.setAttribute("aria-labelledby", "generalHeading");
-  const generalHeading = el("h2", "eyebrow", "General information, not from your photo");
-  generalHeading.id = "generalHeading";
+  const generalHeading = el("h2", "eyebrow", t("result_general"));
   general.appendChild(generalHeading);
   if (data.reference) {
     const dl = el("dl");
     const add = (k, v) => { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); };
-    add("Crops this hits", data.reference.host_crops.join(", "));
-    add("Spread risk", data.reference.spread_risk);
-    add("How it spreads", data.reference.spread_note);
-    add("Source", data.reference.source);
+    add(t("crops_hits"), data.reference.host_crops.join(", "));
+    add(t("spread_risk"), data.reference.spread_risk);
+    add(t("how_spreads"), data.reference.spread_note);
+    add(t("source"), data.reference.source);
     general.appendChild(dl);
-  } else {
-    general.appendChild(el("p", "note", "This problem is not in our reference table, so the steps below are general."));
+  } else if (data.status !== "outside_list") {
+    general.appendChild(el("p", "note", t("not_in_table")));
   }
 
-  general.appendChild(el("h3", "block-title", data.status === "not_sure" ? "What to do next" : "General steps for this problem"));
+  general.appendChild(el("h3", "block-title", data.status === "not_sure" || data.status === "outside_list" ? t("result_actions_next") : t("result_actions")));
   const list = el("ol", "actions");
   for (const action of data.actions || []) {
     const li = el("li");
     li.appendChild(el("strong", null, action.title));
-    li.appendChild(document.createTextNode(action.detail));
+    li.appendChild(document.createTextNode(" " + action.detail));
     list.appendChild(li);
   }
   general.appendChild(list);
 
   const officer = el("div", "callout");
-  officer.appendChild(el("p", null, "Before you buy any chemical, confirm the product and the dose with an extension officer."));
-  const officerBtn = el("button", "btn", "Ask an extension officer");
+  officer.appendChild(el("p", null, t("result_officer")));
+  const officerBtn = el("button", "btn", t("result_officer_btn"));
   officerBtn.type = "button";
   officerBtn.addEventListener("click", shareSummary);
   officer.appendChild(officerBtn);
@@ -220,27 +220,27 @@ function renderDistrict() {
   clusterBox.innerHTML = "";
   if (!split.clusters.length) {
     const empty = el("div", "empty-state");
-    empty.appendChild(el("h3", null, "No district has three reports yet"));
-    empty.appendChild(el("p", null, "The board fills up when three farmers in the same district report the same problem inside a week. Two reports are shown below as single reports, and a single report is never an alert."));
+    empty.appendChild(el("h3", null, t("empty_clusters_h")));
+    empty.appendChild(el("p", null, t("empty_clusters")));
     clusterBox.appendChild(empty);
   }
   for (const c of split.clusters) {
     const card = el("div", "alert");
-    card.appendChild(el("span", "tag", "Unconfirmed district cluster"));
-    card.appendChild(el("h3", null, c.disease + " in " + c.district));
-    card.appendChild(el("p", null, c.count + " separate reports in the last seven days. Latest report " + c.latest + ". This is a signal to go and look, not a confirmed outbreak."));
-    card.appendChild(el("p", "sample-badge", "Sample data: built from invented demo reports."));
+    card.appendChild(el("span", "tag", t("tag_cluster")));
+    card.appendChild(el("h3", null, diseaseName(c.disease, lang()) + " — " + districtName(c.district, lang())));
+    card.appendChild(el("p", null, c.count + " " + t("cluster_body") + " " + c.latest + ". " + t("cluster_note")));
+    card.appendChild(el("p", "sample-badge", t("board_sample")));
     clusterBox.appendChild(card);
   }
 
   const singleBox = document.getElementById("singleList");
   singleBox.innerHTML = "";
-  if (!split.singles.length) singleBox.appendChild(el("p", "note", "No single reports in this period."));
+  if (!split.singles.length) singleBox.appendChild(el("p", "note", t("no_singles")));
   for (const r of split.singles) {
     const card = el("div", "single");
-    card.appendChild(el("span", "tag", "Single report · not an alert"));
-    card.appendChild(el("h3", null, (r.disease || "not sure") + " in " + r.district));
-    card.appendChild(el("p", null, (r.crop || "crop not given") + " · " + r.date));
+    card.appendChild(el("span", "tag", t("tag_single")));
+    card.appendChild(el("h3", null, diseaseName(r.disease || "not sure", lang()) + " — " + districtName(r.district, lang())));
+    card.appendChild(el("p", null, (r.crop || "—") + " · " + r.date));
     singleBox.appendChild(card);
   }
 
@@ -248,10 +248,50 @@ function renderDistrict() {
   tbody.innerHTML = "";
   for (const r of split.inWindow.slice().sort((a, b) => (a.date < b.date ? 1 : -1))) {
     const tr = document.createElement("tr");
-    for (const value of [r.district, r.crop || "—", r.disease || "not sure", r.date, r.sample ? "sample" : "your report"]) {
+    for (const value of [districtName(r.district, lang()), r.crop || "—", diseaseName(r.disease || "not sure", lang()), r.date, r.sample ? t("status_sample") : t("status_yours")]) {
       tr.appendChild(el("td", null, value));
     }
     tbody.appendChild(tr);
+  }
+}
+
+let evidenceLoaded = false;
+async function renderEvidence() {
+  if (evidenceLoaded) return;
+  const verdict = document.getElementById("evidenceVerdict");
+  const tbody = document.querySelector("#evidenceTable tbody");
+  const bandPanel = document.getElementById("bandPanel");
+  try {
+    const res = await fetch("evidence/accuracy-heldout.json", { cache: "no-store" });
+    if (!res.ok) throw new Error("HTTP " + res.status);
+    const data = await res.json();
+    evidenceLoaded = true;
+    const pct = (a, b) => (b ? Math.round((a / b) * 1000) / 10 : 0);
+    const d = data.diseased, h = data.healthy;
+    const arabic = lang() === "ar";
+    verdict.className = "verdict " + (d.percent >= 70 ? "pass" : "miss");
+    verdict.textContent = arabic
+      ? "من " + data.photos + " صورة: سمّى المرض صح في " + d.correct + " من " + d.n + " ورقة مريضة (" + d.percent + "٪)، ورجّع «مش متأكد» في " + h.correct + " من " + h.n + " ورقة سليمة (" + h.percent + "٪). الحد اللي حدناه قبل التشغيل كان ٧٠٪ للأوراق المريضة، فالادعاء ده اتشال من الموقع والناس بتشوف الرقم زي ما هو."
+      : "Across " + data.photos + " photos: the disease was named correctly on " + d.correct + " of " + d.n + " diseased leaves (" + d.percent + "%), and \"not sure\" came back on " + h.correct + " of " + h.n + " healthy leaves (" + h.percent + "%). The bar set before the run was 70% on diseased leaves, so the claim was dropped from this site and the number is published instead.";
+    tbody.innerHTML = "";
+    for (const row of data.by_class) {
+      const tr = document.createElement("tr");
+      const cls = row.class.replace(/___/g, " · ").replace(/_/g, " ");
+      tr.appendChild(el("td", null, cls));
+      tr.appendChild(el("td", null, String(row.n)));
+      tr.appendChild(el("td", null, row.correct + " / " + row.n + " (" + row.percent + "%)"));
+      tbody.appendChild(tr);
+    }
+    bandPanel.innerHTML = "";
+    const bandLabel = { high: { en: "high", ar: "عالي" }, medium: { en: "medium", ar: "متوسط" }, low: { en: "low", ar: "منخفض" }, healthy: { en: "healthy leaf", ar: "ورقة سليمة" } };
+    for (const [key, value] of Object.entries(data.by_confidence)) {
+      const p = el("p", "band-row");
+      p.appendChild(el("strong", null, (bandLabel[key] || { en: key, ar: key })[lang()] + ": "));
+      p.appendChild(document.createTextNode(value.correct + " / " + value.n + " (" + pct(value.correct, value.n) + "%)"));
+      bandPanel.appendChild(p);
+    }
+  } catch (err) {
+    verdict.textContent = t("evidence_unavailable");
   }
 }
 
@@ -259,7 +299,7 @@ async function shareSummary() {
   const last = window.__lastResult;
   const note = document.getElementById("shareNote");
   note.hidden = false;
-  if (!last) { note.textContent = "Check a leaf first."; return; }
+  if (!last) { note.textContent = t("share_first"); return; }
   const disease = last.status === "diagnosis" ? (last.reference ? last.reference.name : last.disease) : "not sure from the photo";
   const lines = [
     "Fieldline — leaf check summary" + (last.demo ? " (DEMO OUTPUT, not a live analysis)" : ""),
@@ -285,7 +325,7 @@ async function shareSummary() {
         if (navigator.canShare && navigator.canShare({ files: [file] })) payload.files = [file];
       }
       await navigator.share(payload);
-      note.textContent = "Shared from your device. Nothing left the device until you tapped share.";
+      note.textContent = getLang() === "ar" ? "اتشارك من جهازك. مافيش حاجة سابت الجهاز غير لما دوست مشاركة." : "Shared from your device. Nothing left the device until you tapped share.";
       return;
     }
   } catch (e) { /* cancelled or failed: fall through to saving the text */ }
@@ -294,20 +334,15 @@ async function shareSummary() {
   link.href = URL.createObjectURL(blob);
   link.download = "fieldline-summary.txt";
   link.click();
-  note.textContent = "Saved fieldline-summary.txt on your device. The photo stays with you; add it yourself if you want to send it.";
+  note.textContent = getLang() === "ar" ? "اتحفظ fieldline-summary.txt على جهازك. الصورة بتفضل معاك." : "Saved fieldline-summary.txt on your device. The photo stays with you.";
 }
 
-document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? "Live analysis" : "Demo mode";
-document.getElementById("homeDemoNote").textContent = ANALYSIS.endpoint
-  ? "Analysis is live."
-  : "This build runs on demo output: the analysis switch is off, so every result you see here is a stored sample, clearly labelled.";
-
-const sourceList = document.getElementById("sourceList");
-for (const s of SOURCES) {
-  const li = document.createElement("li");
-  li.appendChild(el("strong", null, s[0] + ": "));
-  li.appendChild(document.createTextNode(s[1]));
-  sourceList.appendChild(li);
+function showSample() {
+  const sample = { ...SAMPLE_RESULT, demo: true, photoAnalysed: false, district: "Beheira", crop: "tomato" };
+  window.__lastPhoto = null;
+  window.__lastResult = sample;
+  renderResult(sample);
+  location.hash = "#result";
 }
 
 const qualityPanel = document.getElementById("qualityPanel");
@@ -317,7 +352,8 @@ let pendingForce = false;
 async function runAnalysis(photo, district, crop) {
   const btn = document.getElementById("analyseBtn");
   btn.disabled = true;
-  btn.textContent = "Analysing…";
+  const label = btn.textContent;
+  btn.textContent = getLang() === "ar" ? "بيحلّل…" : "Analysing…";
   try {
     const result = await analyseLeaf(photo || new Blob([], { type: "image/jpeg" }));
     result.crop = result.crop || crop;
@@ -327,63 +363,97 @@ async function runAnalysis(photo, district, crop) {
     renderResult(window.__lastResult);
     location.hash = "#result";
   } catch (err) {
-    alert(ANALYSIS.endpoint
-      ? "Could not reach the analysis service. Check your connection and try again; your photo was not stored."
-      : "Could not read that photo. Try a different JPEG.");
+    alert(ANALYSIS.endpoint ? t("analyse_fail") : t("read_fail"));
   } finally {
     btn.disabled = false;
-    btn.textContent = "Analyse";
+    btn.textContent = label;
   }
 }
 
-document.getElementById("checkForm").addEventListener("submit", async (event) => {
-  event.preventDefault();
-  const photo = document.getElementById("photo").files[0];
-  const district = document.getElementById("districtSelect").value;
-  const crop = document.getElementById("crop").value.trim();
-  if (!district) { alert("Choose your district so the report can be counted."); return; }
-  if (!photo && ANALYSIS.endpoint) { alert("Choose a photo first."); return; }
-  if (photo && !pendingForce) {
-    const quality = await checkPhotoQuality(photo);
-    if (quality.reasons.length) {
-      qualityReasons.innerHTML = "";
-      for (const reason of quality.reasons) qualityReasons.appendChild(el("li", null, reason));
-      qualityPanel.hidden = false;
-      qualityPanel.scrollIntoView({ behavior: "smooth", block: "center" });
-      return;
-    }
+function renderText() {
+  document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
+  document.getElementById("homeDemoNote").textContent = ANALYSIS.endpoint
+    ? (getLang() === "ar" ? "التحليل شغال." : "Analysis is live.")
+    : (getLang() === "ar"
+      ? "النسخة دي بتشتغل بنتايج تجريبية: مفتاح التحليل مقفول، فكل نتيجة بتشوفها نموذج محفوظ ومكتوب عليها كده."
+      : "This build runs on demo output: the analysis switch is off, so every result you see here is a stored sample, clearly labelled.");
+
+  const sourceList = document.getElementById("sourceList");
+  sourceList.innerHTML = "";
+  for (const s of SOURCES) {
+    const li = document.createElement("li");
+    li.appendChild(el("strong", null, diseaseName(s[0], lang()) + ": "));
+    li.appendChild(document.createTextNode(s[1]));
+    sourceList.appendChild(li);
   }
-  qualityPanel.hidden = true;
-  pendingForce = false;
-  await runAnalysis(photo, district, crop);
-});
 
-document.getElementById("retakeBtn").addEventListener("click", () => {
-  qualityPanel.hidden = true;
-  document.getElementById("photo").value = "";
-  document.getElementById("photo").focus();
-});
+}
 
-document.getElementById("forceBtn").addEventListener("click", () => {
-  pendingForce = true;
-  qualityPanel.hidden = true;
-  document.getElementById("checkForm").requestSubmit();
-});
+function wireOnce() {
+  document.getElementById("checkForm").addEventListener("submit", async (event) => {
+    event.preventDefault();
+    const photo = document.getElementById("photo").files[0];
+    const district = document.getElementById("districtSelect").value;
+    const crop = document.getElementById("crop").value.trim();
+    if (!district) { alert(t("choose_district")); return; }
+    if (!photo && ANALYSIS.endpoint) { alert(t("choose_photo")); return; }
+    if (photo && !pendingForce) {
+      const quality = await checkPhotoQuality(photo);
+      if (quality.reasons.length) {
+        qualityReasons.innerHTML = "";
+        for (const reason of quality.reasons) qualityReasons.appendChild(el("li", null, reason));
+        qualityPanel.hidden = false;
+        qualityPanel.scrollIntoView({ behavior: "smooth", block: "center" });
+        return;
+      }
+    }
+    qualityPanel.hidden = true;
+    pendingForce = false;
+    await runAnalysis(photo, district, crop);
+  });
 
-document.getElementById("recency").addEventListener("change", renderDistrict);
+  document.getElementById("retakeBtn").addEventListener("click", () => {
+    qualityPanel.hidden = true;
+    document.getElementById("photo").value = "";
+    document.getElementById("photo").focus();
+  });
+  document.getElementById("forceBtn").addEventListener("click", () => {
+    pendingForce = true;
+    qualityPanel.hidden = true;
+    document.getElementById("checkForm").requestSubmit();
+  });
+  document.getElementById("recency").addEventListener("change", renderDistrict);
+  document.getElementById("reportBtn").addEventListener("click", () => {
+    const last = window.__lastResult;
+    const note = document.getElementById("reportNote");
+    note.hidden = false;
+    if (!last) { note.textContent = t("share_first"); return; }
+    const disease = last.status === "diagnosis" ? (last.reference ? last.reference.name : last.disease) : "";
+    saveReport({ district: last.district, crop: last.crop || "—", disease: disease, date: TODAY, sample: Boolean(last.demo) });
+    note.textContent = last.demo ? t("added_sample") : t("added_live");
+  });
+  document.getElementById("shareBtn").addEventListener("click", shareSummary);
+  for (const id of ["sampleBtn", "sampleBtn2"]) {
+    const node = document.getElementById(id);
+    if (node) node.addEventListener("click", showSample);
+  }
+  document.getElementById("langToggle").addEventListener("click", () => {
+    setLanguage(getLang() === "ar" ? "en" : "ar");
+    evidenceLoaded = false;
+    renderText();
+    if (window.__lastResult) renderResult(window.__lastResult);
+    renderDistrict();
+    renderEvidence();
+    showView();
+  });
+  window.addEventListener("hashchange", showView);
+}
 
-document.getElementById("reportBtn").addEventListener("click", () => {
-  const last = window.__lastResult;
-  const note = document.getElementById("reportNote");
-  note.hidden = false;
-  if (!last) { note.textContent = "Check a leaf first."; return; }
-  const disease = last.status === "diagnosis" ? (last.reference ? last.reference.name : last.disease) : "";
-  saveReport({ district: last.district, crop: last.crop || "—", disease: disease, date: TODAY, sample: Boolean(last.demo) });
-  note.textContent = last.demo
-    ? "Added to the demo board as a sample report. It is counted like a real one only to show how the rule works."
-    : "Added to the district board as an unconfirmed report.";
-});
-
-document.getElementById("shareBtn").addEventListener("click", shareSummary);
-window.addEventListener("hashchange", showView);
+setLanguage(savedLanguage(), { remember: false });
+wireOnce();
+renderText();
 showView();
+document.addEventListener("fieldline:lang", () => {
+  document.getElementById("modeBadge").textContent = ANALYSIS.endpoint ? t("mode_live") : t("mode_demo");
+  document.getElementById("footerMode").textContent = ANALYSIS.endpoint ? "" : t("footer_mode_demo");
+});

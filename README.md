@@ -5,7 +5,7 @@ plain-language report with an estimate of how sure the model is and three low-co
 the report is counted anonymously into a district board that can warn nearby farmers when the
 same problem keeps appearing.
 
-**Status: working demo on sample output.** The site is live and every screen works, but the
+**Status: working demo on sample output, in Arabic and English.** The site is live and every screen works, but the
 analysis switch is off, so results and reports are stored samples, labelled as demo output. The
 Worker code is written and tested against the model and is not deployed. Read "What is built"
 before judging anything here as working.
@@ -21,11 +21,12 @@ before judging anything here as working.
 | Disease reference table | **Built** | 9 diseases, each with host crops, spread risk, three actions and a named public source. Shown in the report as general information, never as something read from the photo. |
 | Photo metadata stripping | **Built and verified** | EXIF/GPS/text chunks are removed inside the Worker before the image is sent to the model. The test adds fake EXIF and checks it does not reach the model. |
 | District alert rule | **Built in the demo** | Three or more reports of the same disease in one district within seven days raise an unconfirmed cluster. Every report in the demo is labelled sample data. |
-| Site (`index.html`, `styles.css`, `app.js`) | **Built, running on demo output** | Six views: Home, Check a leaf, Result, District board, How it works, About. One nav bar, dark, English. Every result is labelled demo output until the endpoint is set. |
+| Site (`index.html`, `styles.css`, `app.js`, `i18n.js`) | **Built, running on demo output** | Eight views: Home, Check a leaf, Result, District board, Evidence, Business, How it works, About. One nav bar, dark, Arabic + English with RTL. Every result is labelled demo output until the endpoint is set, and a sample report opens without uploading a photo. |
 | Photo-quality gate | **Built** | Runs in the browser before anything is sent: size, brightness and a sharpness score produce a specific retake reason, with an "analyse anyway" option. |
 | District board split | **Built** | Amber "unconfirmed district cluster" cards (3+ same disease, one district, 7 days) are visually separate from dashed grey single reports. Recency filter 7 / 14 / 30 days, default 14. |
 | Share summary | **Built** | Builds a text summary for an extension officer; the photo goes only through the phone's share sheet when the user taps it. Falls back to saving a .txt on the device. |
-| Accuracy on real farms | **Not measured** | Five public photos were tried; two of them were not leaf close-ups. A real accuracy test has not been run. |
+| Accuracy on labelled photos | **Measured, and it missed the bar** | 48 held-out PlantVillage photos: 22 of 36 diseased leaves named correctly (61.1%), 11 of 12 healthy leaves refused (91.7%). The bar set before the run was 70% on diseased leaves, so the accuracy claim is not made on the site; the number and the failure list are published on the Evidence page. Script: `evidence/accuracy.mjs`. |
+| Accuracy in the field | **Not measured** | Curated close-ups are not a farmer's photo in poor light. That is what the photo-quality gate is for, and it is not part of the accuracy test. |
 
 ## How the analysis path works
 
@@ -120,6 +121,22 @@ What can honestly be said:
 5. **An alert needs three separate reports in seven days and is marked unconfirmed**, which is a
    deliberately conservative bar for a demo built on volunteer reports.
 
+## The evidence page, in one paragraph
+
+The one number the project publishes is computed, not written: `evidence/accuracy.mjs` reads the
+prompt, the JSON schema and the model names out of `worker.js`, runs them over 48 photos that were
+kept out of the prompt work, and writes `evidence/accuracy-heldout.json`, which the site fetches and
+renders. The bar was written down in `evidence/accuracy-preregistration.md` before the run. It was
+missed on diseased leaves, so the site publishes the miss and the per-class failure list instead of
+the claim. The confidence band is the useful part: high was right 13 times out of 14, medium 9 out
+of 22, which is why the report says "ask an officer" at medium.
+
+## Business, on the page
+
+The farmer pays nothing and gives no name. Dealers, cooperatives and extension programmes pay for a
+district feed. The site states the path (one governorate, one crop, one cooperative) and the two
+things that would kill it.
+
 ## Files
 
 - `worker.js` — the Cloudflare Worker (diagnosis endpoint, reference table, metadata stripping).
@@ -128,6 +145,11 @@ What can honestly be said:
 - `test-local.mjs` — local test with a stubbed model; also proves EXIF stripping (`node test-local.mjs <photo.jpg>`).
 - `test-live.mjs` — runs a folder of photos against a deployed Worker (`node test-live.mjs <worker-url> <photo-dir>`).
 - `test-results-2026-12-20.md` — what the real model returned for five public photos.
+- `i18n.js` — every user-facing string, in English and Arabic, plus the RTL switch.
+- `evidence/accuracy.mjs` — the accuracy test; it reads the prompt and schema out of `worker.js`.
+- `evidence/fetch-photos.mjs` — downloads the exact photos the runs used, by file name.
+- `evidence/accuracy-preregistration.md` — the bar, written before the run.
+- `evidence/accuracy-heldout.json` — the measured result the site renders.
 
 ## The site
 
