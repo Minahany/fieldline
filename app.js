@@ -163,12 +163,15 @@ function renderResult(data) {
       ? t("result_outside_note")
       : t("estimate") + ": " + band + ". " + t("estimate_note");
   fromPhoto.appendChild(el("p", "estimate", estimate));
-  if (data.confidence_reason) fromPhoto.appendChild(el("p", "evidence", data.confidence_reason));
+  const ar = lang() === "ar" ? data.ar || null : null;
+  const reason = (ar && ar.confidence_reason) || data.confidence_reason;
+  const seen = (ar && ar.visual_evidence) || data.visual_evidence;
+  if (reason) fromPhoto.appendChild(el("p", "evidence", reason));
   if (data.runner_up && data.runner_up !== "none" && data.status === "diagnosis") {
     fromPhoto.appendChild(el("p", "evidence", t("result_runner_up") + " " + data.runner_up + "."));
   }
-  if (Array.isArray(data.visual_evidence) && data.visual_evidence.length) {
-    fromPhoto.appendChild(el("p", "evidence", t("model_saw") + ": " + data.visual_evidence.join(", ")));
+  if (Array.isArray(seen) && seen.length) {
+    fromPhoto.appendChild(el("p", "evidence", t("model_saw") + ": " + seen.join(", ")));
   }
   body.appendChild(fromPhoto);
 
@@ -180,7 +183,7 @@ function renderResult(data) {
     const add = (k, v) => { dl.appendChild(el("dt", null, k)); dl.appendChild(el("dd", null, v)); };
     add(t("crops_hits"), data.reference.host_crops.join(", "));
     add(t("spread_risk"), data.reference.spread_risk);
-    add(t("how_spreads"), data.reference.spread_note);
+    add(t("how_spreads"), (ar && ar.reference && ar.reference.spread_note) || data.reference.spread_note);
     add(t("source"), data.reference.source);
     general.appendChild(dl);
   } else if (data.status !== "outside_list") {
@@ -189,7 +192,8 @@ function renderResult(data) {
 
   general.appendChild(el("h3", "block-title", data.status === "not_sure" || data.status === "outside_list" ? t("result_actions_next") : t("result_actions")));
   const list = el("ol", "actions");
-  for (const action of data.actions || []) {
+  const actions = (ar && ar.actions) || data.actions || [];
+  for (const action of actions) {
     const li = el("li");
     li.appendChild(el("strong", null, action.title));
     li.appendChild(document.createTextNode(" " + action.detail));
